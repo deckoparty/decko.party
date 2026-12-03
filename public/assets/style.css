@@ -36,10 +36,11 @@ img { display: block; max-width: 100%; height: auto; }
 .top {
 	position: sticky; top: 0; z-index: 20;
 	display: flex; align-items: center; gap: 28px;
-	max-width: var(--wide); margin: 0 auto; padding: 14px 24px;
+	/* 2026.12.03 : 바탕을 양옆 100vw 로 뻗던 것이 가로 스크롤을 만들었다. 줄은 화면 폭 그대로 두고 안쪽 여백으로 가운데 폭에 맞춘다 */
+	padding: 14px max(24px, calc((100% - var(--wide)) / 2 + 24px));
 }
 .top::before {
-	content: ""; position: absolute; inset: 0 -100vw; z-index: -1;
+	content: ""; position: absolute; inset: 0; z-index: -1;
 	background: rgba(20, 17, 15, .72);
 	backdrop-filter: blur(14px) saturate(1.2);
 	-webkit-backdrop-filter: blur(14px) saturate(1.2);
@@ -64,11 +65,10 @@ img { display: block; max-width: 100%; height: auto; }
 .btn .win { width: 17px; height: 17px; fill: currentColor; }
 
 /* ── 첫 화면 ──────────────────────────────── */
-.hero { max-width: var(--wide); margin: 0 auto; padding: 72px 24px 40px; text-align: center; }
+.hero { max-width: var(--wide); margin: 0 auto; padding: clamp(96px, 12vh, 140px) 24px 40px; text-align: center; }
 .hero-title {
 	margin: 0; font-size: clamp(56px, 9vw, 112px); font-weight: 850; line-height: 1; letter-spacing: -.045em;
 }
-.hero-read { display: inline-block; margin-left: .2em; font-size: .28em; font-weight: 600; letter-spacing: 0; color: var(--muted); vertical-align: .55em; }
 .hero-lead { margin: 22px 0 0; font-size: clamp(22px, 3vw, 32px); font-weight: 700; letter-spacing: -.02em; }
 .hero-sub { text-wrap: balance; margin: 10px auto 0; max-width: 34em; color: var(--muted); font-size: clamp(16px, 1.8vw, 19px); }
 .cta { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -77,7 +77,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* 덱코가 앱 창 위 가장자리에 매달려 있다. 창 윗변은 그림 높이의 9.8% 지점이다(app.webp) */
 .stage { position: relative; margin: clamp(90px, 13vw, 150px) auto 0; }
-.perch { position: absolute; left: 63%; top: 9.8%; width: clamp(110px, 15vw, 190px); transform: translateY(-86%); z-index: 2; }
+.perch { position: absolute; left: 63%; top: 9.8%; width: clamp(76px, 9vw, 120px); transform: translateY(-86%); z-index: 2; }
 .shot { width: 100%; border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 80px -30px rgba(0, 0, 0, .8); }
 
 /* ── 기능 ─────────────────────────────────── */
@@ -88,28 +88,34 @@ img { display: block; max-width: 100%; height: auto; }
 .feature h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
 .feature p { text-wrap: pretty; margin: 14px 0 0; color: var(--muted); font-size: 18px; }
 
-/* ── 시작하기 ─────────────────────────────── */
-.start { max-width: var(--wide); margin: 0 auto; padding: 150px 24px 60px; }
-.start-card {
-	position: relative; max-width: 720px; margin: 0 auto; padding: 56px clamp(24px, 6vw, 64px) 48px;
-	background: var(--bg-2); border: 1px solid var(--line); border-radius: 28px; text-align: center;
+/* ── 자주 묻는 질문 ───────────────────────── */
+/* 2026.12.03 : 끝의 시작하기 카드(내려받기 단추를 한 번 더)를 자주 묻는 질문으로 바꿨다(사용자). 내려받기는 맨 위 두 곳에만 둔다 */
+.faq { max-width: var(--wide); margin: 0 auto; padding: 150px 24px 60px; }
+.faq-box { position: relative; max-width: 760px; margin: 0 auto; }
+.faq h2 { margin: 0 0 28px; text-align: center; font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -.03em; }
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:last-of-type { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+	display: flex; align-items: center; justify-content: space-between; gap: 16px;
+	padding: 22px 4px; cursor: pointer; list-style: none; font-size: 18px; font-weight: 700; letter-spacing: -.01em;
 }
-.start-card h2 { margin: 0; font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -.03em; }
-.steps { list-style: none; margin: 30px auto 36px; padding: 0; display: grid; gap: 14px; max-width: 26em; text-align: left; }
-.steps li { display: flex; align-items: center; gap: 14px; font-size: 18px; }
-.step-n {
-	flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-	background: rgba(249, 84, 59, .14); color: #ff8a73; font-weight: 800; font-size: 15px;
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+	content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px;
+	border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+	transform: translateY(-3px) rotate(45deg); transition: transform .2s;
 }
+.faq-item[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.faq-item summary:hover { color: #fff; }
+.faq-item p { text-wrap: pretty; margin: -6px 4px 24px; color: var(--muted); font-size: 16.5px; }
+.faq-item a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(239, 235, 229, .35); }
 kbd {
 	display: inline-block; padding: 1px 8px; margin: 0 2px; border: 1px solid var(--line); border-bottom-width: 2px;
 	border-radius: 7px; background: var(--bg); font-family: inherit; font-size: .85em; font-weight: 600; line-height: 1.5;
 }
-.req { text-wrap: balance; margin: 26px 0 0; font-size: 14.5px; color: var(--muted); }
-.req a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(239, 235, 229, .35); }
 
 /* 카드 윗변 너머로 덱코가 고개를 내민다. 화면에 들어오면 올라온다 */
-.peek { position: absolute; left: 50%; bottom: 100%; width: 150px; height: 92px; margin-left: -75px; overflow: hidden; pointer-events: none; }
+.peek { position: absolute; left: 50%; bottom: 100%; width: 110px; height: 68px; margin-left: -55px; overflow: hidden; pointer-events: none; }
 .gecko-peek { position: absolute; left: 0; right: 0; top: 0; transform: translateY(100%); transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); pointer-events: auto; }
 .peek.is-up .gecko-peek { transform: translateY(14%); }
 .peek.is-up .gecko-peek.is-hover { transform: translateY(4%); }
@@ -120,6 +126,70 @@ kbd {
 .foot-links a { text-decoration: none; }
 .foot-links a:hover { color: var(--ink); }
 .foot-fine { margin: 14px 0 0; font-size: 13px; opacity: .7; }
+
+/* ── 사용 설명서 · 업데이트 내역 (doc.js) ───── */
+.nav a[aria-current="page"] { color: var(--ink); }
+.btn-small .win { width: 13px; height: 13px; }
+.doc { max-width: var(--wide); margin: 0 auto; padding: clamp(88px, 11vh, 120px) 24px 40px; }
+.doc-head { max-width: 760px; margin: 0 0 40px calc(220px + 56px); }
+.doc-head h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); font-weight: 850; letter-spacing: -.04em; line-height: 1.15; }
+.doc-lead { margin: 12px 0 0; color: var(--muted); font-size: 18px; }
+.doc-wrap { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 56px; align-items: start; }
+.doc-toc { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 120px); overflow: auto; scrollbar-width: none; font-size: 14.5px; }
+/* 버전 목록이 길어도 스크롤 막대는 보이지 않게 (2026.12.03 · 사용자). 휠로는 그대로 내려간다 */
+.doc-toc::-webkit-scrollbar { display: none; }
+.toc-k { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.doc-toc a { padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; transition: color .15s, border-color .15s; }
+.doc-toc a:hover { color: var(--ink); }
+.doc-toc a.on { color: var(--ink); border-left-color: var(--coral); }
+.doc-loading { color: var(--muted); }
+.doc-loading a { color: var(--ink); }
+
+.doc-body { font-size: 16.5px; line-height: 1.75; }
+.doc-body > :first-child { margin-top: 0; }
+.doc-body h2 { margin: 64px 0 14px; font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; scroll-margin-top: 90px; }
+.doc-body h3 { margin: 32px 0 10px; font-size: 19px; font-weight: 750; letter-spacing: -.02em; }
+.doc-body p { margin: 12px 0; }
+.doc-body ul, .doc-body ol { margin: 12px 0; padding-left: 1.4em; }
+.doc-body li { margin: 4px 0; }
+.doc-body a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: rgba(239, 235, 229, .35); }
+.doc-body a:hover { text-decoration-color: var(--coral); }
+.doc-body strong { color: #fff; }
+.doc-body code { padding: 1px 6px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); font-size: .88em; }
+.doc-body img { border-radius: 14px; margin: 18px 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06); }
+.doc-body hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.table-wrap { margin: 16px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.doc-body table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.doc-body th, .doc-body td { padding: 11px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.doc-body tr:last-child td { border-bottom: 0; }
+.doc-body th { background: var(--bg-2); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.doc-body td { color: #d6d0c8; }
+.doc-body details { margin: 10px 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+.doc-body summary { cursor: pointer; font-weight: 700; }
+.callout { margin: 18px 0; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--line); border-left: 3px solid var(--muted); background: var(--bg-2); }
+.callout p { margin: 4px 0; }
+.callout-k { font-size: 13.5px; font-weight: 800; letter-spacing: .02em; }
+.callout-tip { border-left-color: #5fbf8a; } .callout-tip .callout-k { color: #7fd3a3; }
+.callout-note { border-left-color: #6aa2ff; } .callout-note .callout-k { color: #8fb8ff; }
+.callout-important { border-left-color: #b48cff; } .callout-important .callout-k { color: #c6a6ff; }
+.callout-warning, .callout-caution { border-left-color: var(--coral); } .callout-warning .callout-k, .callout-caution .callout-k { color: #ff8a73; }
+
+/* 업데이트 내역: 버전마다 카드 */
+.release { margin: 0 0 20px; padding: 28px 32px 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); scroll-margin-top: 90px; }
+.release h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 26px; }
+.release h2 + p, .release p:has(> strong:only-child) { margin-top: 18px; }
+.release p > strong:only-child { font-size: 16px; color: var(--coral-2, #ff8a73); }
+.badge { padding: 3px 10px; border-radius: 999px; background: rgba(249, 84, 59, .14); border: 1px solid rgba(249, 84, 59, .35); color: #ff8a73; font-size: 12.5px; font-weight: 700; letter-spacing: 0; }
+
+@media (max-width: 900px) {
+	.doc-head { margin-left: 0; }
+	.doc-wrap { grid-template-columns: 1fr; gap: 0; }
+	.doc-toc { display: none; }
+	.release { padding: 22px 20px 16px; }
+}
+
+/* 12월의 눈 (snow.js). 화면에 붙어 있고 마우스는 받지 않는다. 맨 위 줄보다 위에 내려 메뉴 위로도 지나간다 */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
 
 /* ── 덱코 ─────────────────────────────────── */
 .gecko { position: relative; display: block; color: var(--coral); cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -165,7 +235,8 @@ kbd {
 	transition: opacity .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none;
 }
 .g-bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--ink); }
-.gecko.is-talking .g-bubble { opacity: 1; transform: translate(-50%, 0) scale(1); }
+/* 2026.12.03 : 말풍선은 띄우지 않는다(사용자). 덱코는 몸짓으로만 반응한다 */
+.g-bubble { display: none; }
 .g-zzz { position: absolute; right: -4%; top: 2%; display: none; font-weight: 800; color: var(--muted); pointer-events: none; }
 .g-zzz i { position: absolute; font-style: normal; opacity: 0; animation: g-zzz 2.7s ease-out infinite; }
 .g-zzz i:nth-child(1) { font-size: 15px; }
@@ -190,13 +261,13 @@ kbd {
 	body { font-size: 16px; }
 	.nav { display: none; }
 	.top .btn-small { margin-left: auto; }
-	.hero { padding-top: 44px; }
+	.hero { padding-top: 72px; }
 	.perch { left: 58%; }
 	.feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
 	.feature:nth-child(even) .feature-text { order: 0; }
 	.feature p { font-size: 16.5px; }
 	.shot { border-radius: 14px; }
-	.steps li { font-size: 16.5px; }
+	.faq-item summary { font-size: 16.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
