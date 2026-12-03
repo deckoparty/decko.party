@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/gecko.js" defer></script>
 <script src="assets/main.js" defer></script>
+<script src="assets/snow.js" defer></script>
 </head>
 <body>
 
@@ -33,15 +34,16 @@
 	</a>
 	<nav class="nav">
 		<a href="#features">기능</a>
-		<a href="#start">시작하기</a>
-		<a href="https://github.com/deckoparty/decko">GitHub</a>
+		<a href="guide.html">사용 설명서</a>
+		<a href="changelog.html">업데이트 내역</a>
+		<a href="#faq">자주 묻는 질문</a>
 	</nav>
-	<a class="btn btn-small" href="https://github.com/deckoparty/decko/releases/latest" data-download>내려받기</a>
+	<a class="btn btn-small" href="https://github.com/deckoparty/decko/releases/latest" data-download aria-label="Windows용 내려받기"><svg class="win" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 2.2 6.5 1.3v6.3H0zM7.3 1.2 16 0v7.6H7.3zM0 8.4h6.5v6.3L0 13.8zM7.3 8.4H16V16l-8.7-1.2z"/></svg>Windows</a>
 </header>
 
 <main>
 	<section class="hero">
-		<h1 class="hero-title">Decko <span class="hero-read">덱코</span></h1>
+		<h1 class="hero-title">Decko</h1>
 		<p class="hero-lead">AI 에이전트와 함께 만드는 발표 자료</p>
 		<p class="hero-sub">주제를 적으면 덱이 되고, PowerPoint에서 바로 고칠 수 있는 PPTX로 내보내요.</p>
 		<div class="cta">
@@ -106,33 +108,52 @@
 		</article>
 	</section>
 
-	<section class="start" id="start">
-		<div class="start-card">
+	<section class="faq" id="faq">
+		<div class="faq-box">
 			<div class="peek" aria-hidden="true">
 				<div class="gecko gecko-peek" data-gecko="peek"></div>
 			</div>
-			<h2>시작하기</h2>
-			<ol class="steps">
-				<li><span class="step-n">1</span><span>최신 버전을 내려받아 설치해요.</span></li>
-				<li><span class="step-n">2</span><span>주제를 적거나 자료 파일을 끌어 놓아요.</span></li>
-				<li><span class="step-n">3</span><span><kbd>Ctrl</kbd>+<kbd>E</kbd>로 내보내요.</span></li>
-			</ol>
-			<a class="btn btn-big" href="https://github.com/deckoparty/decko/releases/latest" data-download>
-				<svg class="win" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 2.2 6.5 1.3v6.3H0zM7.3 1.2 16 0v7.6H7.3zM0 8.4h6.5v6.3L0 13.8zM7.3 8.4H16V16l-8.7-1.2z"/></svg>
-				Windows용 내려받기
-			</a>
-			<p class="req">
-				Windows 10 · 11, <a href="https://claude.com/claude-code">Claude Code</a>, <a href="https://git-scm.com">Git</a>이 필요해요.
-				에이전트는 <a href="https://developers.openai.com/codex/cli">Codex CLI</a>나 <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>로 바꿀 수 있어요.
-			</p>
+			<h2>자주 묻는 질문</h2>
+			<details class="faq-item">
+				<summary>Decko는 무료인가요?</summary>
+				<p>네, 무료예요. MIT 라이선스 오픈 소스라 코드도 모두 <a href="https://github.com/deckoparty/decko">GitHub</a>에 공개돼 있어요. 에이전트는 내 Claude Code(또는 Codex CLI · Gemini CLI) 계정으로 돌아가요.</p>
+			</details>
+			<details class="faq-item">
+				<summary>무엇이 필요한가요?</summary>
+				<p>Windows 10 · 11, <a href="https://claude.com/claude-code">Claude Code</a>, <a href="https://git-scm.com">Git</a>이 필요해요. 에이전트는 <a href="https://developers.openai.com/codex/cli">Codex CLI</a>나 <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a>로 바꿀 수 있어요.</p>
+			</details>
+			<details class="faq-item">
+				<summary>Mac에서도 쓸 수 있나요?</summary>
+				<p>지금은 Windows에서만 쓸 수 있어요.</p>
+			</details>
+			<details class="faq-item">
+				<summary>만든 덱은 어디에 저장되나요?</summary>
+				<p>내 PC의 저장 폴더에 덱마다 폴더로 저장돼요. 바뀐 내역도 함께 남아서 지난 버전과 비교하고 필요한 슬라이드만 되돌릴 수 있어요.</p>
+			</details>
+			<details class="faq-item">
+				<summary>PowerPoint에서 고칠 수 있나요?</summary>
+				<p>네. 내보낸 PPTX는 글상자, 도형, 표 하나하나를 PowerPoint에서 바로 고칠 수 있어요. PDF와 HTML로도 내보내요. <a href="https://github.com/deckoparty/decko/blob/main/docs/pptx.md">PPTX 내보내기</a></p>
+			</details>
+			<details class="faq-item">
+				<summary>팀원과 함께 쓸 수 있나요?</summary>
+				<p>링크 하나로 팀원을 초대하고, 슬라이드마다 검토 상태를 관리해요. <a href="https://github.com/deckoparty/decko/blob/main/docs/sharing.md">공유</a></p>
+			</details>
+			<details class="faq-item">
+				<summary>가지고 있는 자료로도 만들 수 있나요?</summary>
+				<p>네. PowerPoint, PDF, Word, 한글, Markdown, 텍스트 파일을 가져올 수 있어요. PowerPoint는 슬라이드를 그대로 옮기고, PDF와 문서는 그 내용으로 새 덱을 만들어요.</p>
+			</details>
+			<details class="faq-item">
+				<summary>버그나 제안은 어디에 알리나요?</summary>
+				<p><a href="https://github.com/deckoparty/decko/issues">GitHub 이슈</a>로 알려 주세요. 사용법은 <a href="guide.html">사용 설명서</a>에 있어요.</p>
+			</details>
 		</div>
 	</section>
 </main>
 
 <footer class="foot">
 	<nav class="foot-links">
-		<a href="https://github.com/deckoparty/decko/blob/main/docs/guide.md">사용 설명서</a>
-		<a href="https://github.com/deckoparty/decko/blob/main/CHANGELOG.md">업데이트 내역</a>
+		<a href="guide.html">사용 설명서</a>
+		<a href="changelog.html">업데이트 내역</a>
 		<a href="https://github.com/deckoparty/decko/issues">버그 · 제안</a>
 		<a href="https://github.com/deckoparty/decko">GitHub</a>
 	</nav>
