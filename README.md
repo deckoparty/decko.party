@@ -13,6 +13,7 @@
 | `public/media/*.webp` | 기능 영상. Decko 저장소 `docs/assets/` 에서 가져와요 |
 | `worker.js` | www 를 맨 주소로 넘기고 영상에 캐시 머리말을 달아요 |
 | `wrangler.jsonc` | Cloudflare 배포 설정 · 도메인 |
+| `brand/org-avatar.png` | GitHub 조직 아이콘 원본(1024px). 배포하지 않아요 |
 
 ## 고치고 내기
 
