@@ -12,14 +12,16 @@ for (const f of readdirSync(join(pub, "assets")).filter((f) => f.endsWith(".js")
 	catch (e) { fail.push(`${f} 문법 오류\n${e.stderr}`); }
 }
 
-const html = readFileSync(join(pub, "index.html"), "utf8");
-for (const [, ref] of html.matchAll(/(?:src|href)="([^"#:]+?)(?:[?#][^"]*)?"/g)) {
-	if (ref.startsWith("//") || ref === "/") continue;
-	if (!existsSync(join(pub, ref))) fail.push(`index.html 이 부르는 ${ref} 가 없다`);
+// 2026.12.03 : 사용 설명서 · 업데이트 내역 페이지가 생겨 html 마다 본다
+for (const page of readdirSync(pub).filter((f) => f.endsWith(".html"))) {
+	const html = readFileSync(join(pub, page), "utf8");
+	for (const [, ref] of html.matchAll(/(?:src|href)="([^"#:]+?)(?:[?#][^"]*)?"/g)) {
+		if (ref.startsWith("//") || ref === "/" || ref === "./") continue;
+		if (!existsSync(join(pub, ref))) fail.push(`${page} 이 부르는 ${ref} 가 없다`);
+	}
+	// 2026.12.03 : 긴 대시는 AI 가 쓴 글 티가 난다고 해서 화면 글에 쓰지 않는다(Decko 저장소 글쓰기 규칙과 같다)
+	if (html.includes("—")) fail.push(`${page} 에 긴 대시(—)가 있다`);
 }
-
-// 2026.12.03 : 긴 대시는 AI 가 쓴 글 티가 난다고 해서 화면 글에 쓰지 않는다(Decko 저장소 글쓰기 규칙과 같다)
-if (html.includes("—")) fail.push("index.html 에 긴 대시(—)가 있다");
 
 if (fail.length) { console.error(fail.join("\n")); process.exit(1); }
 console.log("check 통과");
