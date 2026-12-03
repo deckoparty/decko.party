@@ -1,3 +1,5 @@
+import { API, REPO, installers, releaseFromApi } from "./public/assets/releases.js";
+
 // www.decko.party 로 온 것은 decko.party 로 넘기고, 나머지는 public/ 의 파일을 준다.
 //   주소가 둘로 갈리면 검색 결과 · 공유 미리보기가 나뉜다(index.html 의 canonical 도 맨 주소다).
 // 캐시 머리말도 여기서 단다. 파일보다 이 스크립트가 먼저 돌아(run_worker_first) public/_headers 는 듣지 않는다.
@@ -25,35 +27,36 @@ export default {
 //   새 버전이 나오면 늦어도 5분 뒤에는 페이지에 보인다. 모두 실패하면 502 를 주고, 페이지는 브라우저에서 GitHub API 를 직접 부른다(main.js).
 //   2026.12.03 : 배포해 보니 Cloudflare 에서 부른 GitHub API 는 403 이었다(여러 사이트가 같은 나가는 주소를 써 한도가 이미 찬다).
 //     그래서 API 가 안 되면 API 없이 읽는다: releases/latest 가 넘겨 주는 태그 주소에서 판을 얻고,
-//     설치 파일(Decko_<판>_x64-setup.exe)에 HEAD 를 보내 크기를 얻는다. 파일 이름 꼴은 Decko 저장소의 릴리즈 워크플로가 정한다.
-const REPO = "https://github.com/deckoparty/decko";
-const API = "https://api.github.com/repos/deckoparty/decko/releases/latest";
+//     각 설치 파일에 HEAD 를 보내 존재 여부와 크기를 확인한다.
 const UA = { "User-Agent": "decko.party" };
 const FRESH = 300;
 
 async function fromApi() {
 	const gh = await fetch(API, { headers: { Accept: "application/vnd.github+json", ...UA } });
 	if (!gh.ok) throw new Error("api " + gh.status);
-	const data = await gh.json();
-	const exe = (data.assets || []).find((a) => /setup\.exe$/i.test(a.name));
-	if (!exe) throw new Error("no-exe");
-	return { tag: data.tag_name, url: exe.browser_download_url, size: exe.size };
+	const rel = releaseFromApi(await gh.json());
+	if (!Object.keys(rel.assets).length) throw new Error("no-installers");
+	return rel;
 }
 
 async function fromPages() {
 	const latest = await fetch(`${REPO}/releases/latest`, { headers: UA, redirect: "manual" });
 	const tag = (latest.headers.get("Location") || "").match(/\/releases\/tag\/(v[\w.-]+)$/)?.[1];
 	if (!tag) throw new Error("no-tag " + latest.status);
-	const url = `${REPO}/releases/download/${tag}/Decko_${tag.slice(1)}_x64-setup.exe`;
-	const head = await fetch(url, { method: "HEAD", headers: UA });
-	const size = Number(head.headers.get("Content-Length"));
-	if (!head.ok || !size) throw new Error("no-exe " + head.status);
-	return { tag, url, size };
+	const checks = await Promise.allSettled(Object.entries(installers).map(async ([platform, filename]) => {
+		const url = `${REPO}/releases/download/${tag}/${filename(tag.slice(1))}`;
+		const head = await fetch(url, { method: "HEAD", headers: UA });
+		if (!head.ok) throw new Error(`no-${platform} ${head.status}`);
+		return [platform, { url, size: Number(head.headers.get("Content-Length")) }];
+	}));
+	const assets = Object.fromEntries(checks.filter((check) => check.status === "fulfilled").map((check) => check.value));
+	if (!Object.keys(assets).length) throw new Error("no-installers");
+	return { tag, assets };
 }
 
 async function release(ctx) {
 	const cache = caches.default;
-	const key = new Request("https://decko.party/release.json");
+	const key = new Request("https://decko.party/release.json?assets=2");
 	const hit = await cache.match(key);
 	if (hit) return hit;
 	let rel;

@@ -62,7 +62,6 @@ img { display: block; max-width: 100%; height: auto; }
 .btn:active { transform: translateY(0) scale(.97); }
 .btn-small { padding: 8px 16px; font-size: 14px; }
 .btn-big { padding: 16px 30px; font-size: 18px; }
-.btn .win { width: 17px; height: 17px; fill: currentColor; }
 
 /* ── 첫 화면 ──────────────────────────────── */
 .hero { max-width: var(--wide); margin: 0 auto; padding: clamp(96px, 12vh, 140px) 24px 40px; text-align: center; }
@@ -72,8 +71,7 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-lead { margin: 22px 0 0; font-size: clamp(22px, 3vw, 32px); font-weight: 700; letter-spacing: -.02em; }
 .hero-sub { text-wrap: balance; margin: 10px auto 0; max-width: 34em; color: var(--muted); font-size: clamp(16px, 1.8vw, 19px); }
 .cta { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.cta-meta, .cta-note { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.cta-note { color: #ffb4a3; }
+.cta-meta { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* 덱코가 앱 창 위 가장자리에 매달려 있다. 창 윗변은 그림 높이의 9.8% 지점이다(app.webp) */
 .stage { position: relative; margin: clamp(90px, 13vw, 150px) auto 0; }
@@ -129,7 +127,6 @@ kbd {
 
 /* ── 사용 설명서 · 업데이트 내역 (doc.js) ───── */
 .nav a[aria-current="page"] { color: var(--ink); }
-.btn-small .win { width: 13px; height: 13px; }
 .doc { max-width: var(--wide); margin: 0 auto; padding: clamp(88px, 11vh, 120px) 24px 40px; }
 .doc-head { max-width: 760px; margin: 0 0 40px calc(220px + 56px); }
 .doc-head h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); font-weight: 850; letter-spacing: -.04em; line-height: 1.15; }
