@@ -1,0 +1,51 @@
+name: site
+
+# PR 과 main 에서는 검사(check)만, main 에 들어온 뒤에는 Cloudflare Workers 로 낸다.
+# automerge 가 넣은 병합은 GITHUB_TOKEN 이라 push 로 이 워크플로를 깨우지 않는다. 그래서 automerge 가 workflow_dispatch 로 직접 부른다
+# (Decko 저장소 release.yml 과 같은 방식).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 낼 커밋. 비우면 main 의 머리
+        required: false
+
+# 기본은 읽기만. PR(남의 코드)이 도는 check 에는 Cloudflare 키를 주지 않는다
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.sha }}" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run check
+
+  deploy:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://decko.party
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.sha }}" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -1,0 +1,12 @@
+{
+	"name": "decko-party",
+	"private": true,
+	"scripts": {
+		"dev": "wrangler dev",
+		"check": "node scripts/check.mjs && wrangler deploy --dry-run",
+		"deploy": "wrangler deploy"
+	},
+	"devDependencies": {
+		"wrangler": "^4.170.0"
+	}
+}

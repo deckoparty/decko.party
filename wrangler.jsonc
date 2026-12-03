@@ -1,0 +1,22 @@
+// decko.party 를 Cloudflare Workers 의 정적 파일로 낸다 (2026.12.03 : GitHub Pages 에서 옮겼다).
+// 배포는 GitHub Actions(site.yml)가 main 에 들어온 커밋으로 한다. 손으로 낼 때는 `npx wrangler deploy`.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "decko-party",
+	"main": "worker.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"preview_urls": false,
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		// www 를 맨 주소로 넘기려면 파일보다 worker.js 가 먼저 받아야 한다
+		"run_worker_first": true,
+		"not_found_handling": "none"
+	},
+	// 도메인 DNS 는 Cloudflare 에 있다. 사용자 도메인으로 붙이면 Cloudflare 가 DNS 레코드와 인증서를 알아서 만든다
+	"routes": [
+		{ "pattern": "decko.party", "custom_domain": true },
+		{ "pattern": "www.decko.party", "custom_domain": true }
+	]
+}
