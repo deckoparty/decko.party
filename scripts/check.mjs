@@ -1,0 +1,25 @@
+// PR 검사(check): 페이지가 깨진 채로 자동 병합되지 않게 막는다.
+//   1. 스크립트 문법  2. index.html 이 부르는 파일이 public/ 에 있는지  3. 화면 글에 긴 대시(—)가 없는지
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const pub = "public";
+const fail = [];
+
+for (const f of readdirSync(join(pub, "assets")).filter((f) => f.endsWith(".js"))) {
+	try { execFileSync(process.execPath, ["--check", join(pub, "assets", f)], { stdio: "pipe" }); }
+	catch (e) { fail.push(`${f} 문법 오류\n${e.stderr}`); }
+}
+
+const html = readFileSync(join(pub, "index.html"), "utf8");
+for (const [, ref] of html.matchAll(/(?:src|href)="([^"#:]+?)(?:[?#][^"]*)?"/g)) {
+	if (ref.startsWith("//") || ref === "/") continue;
+	if (!existsSync(join(pub, ref))) fail.push(`index.html 이 부르는 ${ref} 가 없다`);
+}
+
+// 2026.12.03 : 긴 대시는 AI 가 쓴 글 티가 난다고 해서 화면 글에 쓰지 않는다(Decko 저장소 글쓰기 규칙과 같다)
+if (html.includes("—")) fail.push("index.html 에 긴 대시(—)가 있다");
+
+if (fail.length) { console.error(fail.join("\n")); process.exit(1); }
+console.log("check 통과");

@@ -1,0 +1,59 @@
+name: automerge
+
+# PR 에서 site 워크플로(check)가 통과하면 그 PR 을 squash 로 넣고, Cloudflare 배포를 부른다.
+# Decko 저장소의 automerge 와 같은 규칙이다: CI 를 통과한 PR 은 사람 승인 없이 넣는다. 판 번호 · 릴리즈는 없다.
+#
+# workflow_run 은 main 에 있는 이 파일로 돌고 쓰기 권한을 가진다. 그래서 PR 의 코드를 받아 돌리지 않고 gh 로 병합만 한다.
+# GITHUB_TOKEN 으로 한 병합은 다른 워크플로를 깨우지 않는다. 그래서 배포는 workflow_dispatch 로 직접 부른다.
+on:
+  workflow_run:
+    workflows: [site]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: PR 찾아 병합
+        id: pr
+        run: |
+          # 포크 PR 은 workflow_run.pull_requests 가 비어 있어 머리 커밋으로 찾는다. 그 사이 새로 push 됐으면 머리가 달라 넘어간다
+          pr=$(gh api "repos/$GH_REPO/pulls?state=open&per_page=100" --jq ".[] | select(.head.sha == \"$SHA\" and .draft == false) | .number" | head -1)
+          if [ -z "$pr" ]; then echo "::notice::머리 커밋 $SHA 의 열린 PR 이 없다 (닫혔거나 새로 push 됐다)"; exit 0; fi
+          gh pr merge "$pr" --squash --match-head-commit "$SHA"
+          echo "number=$pr" >> "$GITHUB_OUTPUT"
+
+      - name: 배포 부르기
+        if: steps.pr.outputs.number
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+        run: |
+          merge=$(gh pr view "$PR" --json mergeCommit --jq .mergeCommit.oid)
+          gh workflow run site.yml --ref main -f sha="$merge"
+          echo "::notice::#$PR 을 넣고 배포를 불렀다"
+
+      - name: 넣은 PR 의 갈래 지우기
+        if: steps.pr.outputs.number
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+        run: |
+          # 저장소 설정 「병합 뒤 갈래 자동 삭제」는 GITHUB_TOKEN 으로 넣은 병합에는 듣지 않는다.
+          # 포크 갈래는 남의 저장소라 건드리지 않는다. 열린 PR 의 바탕(base)으로 쓰는 갈래는 지우면 그 PR 이 닫히니 남긴다.
+          read -r head cross < <(gh pr view "$PR" --json headRefName,isCrossRepository --jq '"\(.headRefName) \(.isCrossRepository)"')
+          if [ "$cross" = "true" ]; then exit 0; fi
+          if [ -n "$(gh pr list --base "$head" --state open --json number --jq '.[].number')" ]; then echo "::notice::$head 는 열린 PR 의 바탕이라 남긴다"; exit 0; fi
+          gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$head" > /dev/null || echo "::notice::$head 갈래가 이미 없다"
