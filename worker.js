@@ -22,21 +22,45 @@ export default {
 
 // 최신 릴리즈 (2026.12.03 : 내려받기 단추 · 「v1.0.18 · 12MB」 줄이 새 버전을 저절로 따르게).
 //   브라우저마다 GitHub API 를 부르면 주소(IP)마다 시간당 60번에 걸린다. 여기서 한 번 읽어 Cloudflare 가장자리에 5분 묵혀 두고 모두에게 나눠 준다.
-//   새 버전이 나오면 늦어도 5분 뒤에는 페이지에 보인다. GitHub 이 실패하면 502 를 주고, 페이지는 릴리즈 페이지 링크로 그대로 둔다.
+//   새 버전이 나오면 늦어도 5분 뒤에는 페이지에 보인다. 모두 실패하면 502 를 주고, 페이지는 브라우저에서 GitHub API 를 직접 부른다(main.js).
+//   2026.12.03 : 배포해 보니 Cloudflare 에서 부른 GitHub API 는 403 이었다(여러 사이트가 같은 나가는 주소를 써 한도가 이미 찬다).
+//     그래서 API 가 안 되면 API 없이 읽는다: releases/latest 가 넘겨 주는 태그 주소에서 판을 얻고,
+//     설치 파일(Decko_<판>_x64-setup.exe)에 HEAD 를 보내 크기를 얻는다. 파일 이름 꼴은 Decko 저장소의 릴리즈 워크플로가 정한다.
+const REPO = "https://github.com/deckoparty/decko";
 const API = "https://api.github.com/repos/deckoparty/decko/releases/latest";
+const UA = { "User-Agent": "decko.party" };
 const FRESH = 300;
+
+async function fromApi() {
+	const gh = await fetch(API, { headers: { Accept: "application/vnd.github+json", ...UA } });
+	if (!gh.ok) throw new Error("api " + gh.status);
+	const data = await gh.json();
+	const exe = (data.assets || []).find((a) => /setup\.exe$/i.test(a.name));
+	if (!exe) throw new Error("no-exe");
+	return { tag: data.tag_name, url: exe.browser_download_url, size: exe.size };
+}
+
+async function fromPages() {
+	const latest = await fetch(`${REPO}/releases/latest`, { headers: UA, redirect: "manual" });
+	const tag = (latest.headers.get("Location") || "").match(/\/releases\/tag\/(v[\w.-]+)$/)?.[1];
+	if (!tag) throw new Error("no-tag " + latest.status);
+	const url = `${REPO}/releases/download/${tag}/Decko_${tag.slice(1)}_x64-setup.exe`;
+	const head = await fetch(url, { method: "HEAD", headers: UA });
+	const size = Number(head.headers.get("Content-Length"));
+	if (!head.ok || !size) throw new Error("no-exe " + head.status);
+	return { tag, url, size };
+}
+
 async function release(ctx) {
 	const cache = caches.default;
 	const key = new Request("https://decko.party/release.json");
 	const hit = await cache.match(key);
 	if (hit) return hit;
-	const gh = await fetch(API, { headers: { Accept: "application/vnd.github+json", "User-Agent": "decko.party" } });
-	if (!gh.ok) return new Response(JSON.stringify({ error: gh.status }), { status: 502, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
-	const data = await gh.json();
-	const exe = (data.assets || []).find((a) => /setup\.exe$/i.test(a.name));
-	if (!exe) return new Response(JSON.stringify({ error: "no-exe" }), { status: 502, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
-	const body = JSON.stringify({ tag: data.tag_name, url: exe.browser_download_url, size: exe.size, published: data.published_at });
-	const res = new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${FRESH}` } });
+	let rel;
+	try { rel = await fromApi(); }
+	catch { try { rel = await fromPages(); } catch (e) { rel = null; } }
+	if (!rel) return new Response(JSON.stringify({ error: "unavailable" }), { status: 502, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+	const res = new Response(JSON.stringify(rel), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${FRESH}` } });
 	ctx.waitUntil(cache.put(key, res.clone()));
 	return res;
 }
