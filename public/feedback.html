@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버그 · 제안 보내기 · Decko</title>
+<meta name="description" content="Decko를 쓰다 생긴 문제나 바라는 점을 보내 주세요. GitHub 계정이 없어도 돼요.">
+<meta name="theme-color" content="#14110f">
+<link rel="canonical" href="https://decko.party/feedback">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://decko.party/">
+<meta property="og:title" content="Decko (덱코)">
+<meta property="og:description" content="AI 에이전트와 함께 만드는 발표 자료. PowerPoint에서 바로 고칠 수 있는 PPTX로 내보내요.">
+<meta property="og:image" content="https://decko.party/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/gecko.js" defer></script>
+<script type="module" src="assets/main.js"></script>
+<script src="assets/snow.js" defer></script>
+<script src="assets/feedback.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+	<a class="brand" href="./" aria-label="Decko 처음으로">
+		<span class="gecko gecko-mini" data-gecko="mini" aria-hidden="true"></span>
+		<span class="brand-name">Decko</span>
+	</a>
+	<nav class="nav">
+		<a href="./#features">기능</a>
+		<a href="guide.html">사용 설명서</a>
+		<a href="changelog.html">업데이트 내역</a>
+		<a href="./#faq">자주 묻는 질문</a>
+	</nav>
+	<a class="btn btn-small" href="https://github.com/deckoparty/decko/releases/latest" data-download="short">내려받기</a>
+</header>
+
+<main class="doc fb">
+	<header class="doc-head fb-head">
+		<h1>버그 · 제안 보내기</h1>
+		<p class="doc-lead">Decko를 쓰다 생긴 문제나 바라는 점을 알려 주세요. GitHub 계정이 없어도 돼요.</p>
+	</header>
+	<form class="fb-form" id="fb" novalidate>
+		<fieldset class="fb-kind">
+			<legend>무엇을 보내나요?</legend>
+			<label><input type="radio" name="kind" value="bug" checked><span><b>고장</b>기대와 다르게 동작해요</span></label>
+			<label><input type="radio" name="kind" value="idea"><span><b>제안</b>이런 기능이 있으면 좋겠어요</span></label>
+			<label><input type="radio" name="kind" value="question"><span><b>질문</b>어떻게 하는지 궁금해요</span></label>
+		</fieldset>
+		<label class="fb-field">
+			<span>제목</span>
+			<input name="title" required maxlength="80" autocomplete="off" placeholder="한 줄로 적어 주세요">
+		</label>
+		<label class="fb-field">
+			<span>내용</span>
+			<textarea name="body" required maxlength="4000" rows="8" data-bug="무엇을 하다가 어떤 일이 있었나요? 다시 일으키는 순서를 적어 주시면 빨리 고칠 수 있어요." data-idea="무엇을 하려다 불편했나요? 해결책보다 상황을 먼저 적어 주세요." data-question="무엇을 하고 싶은지 적어 주세요." placeholder="무엇을 하다가 어떤 일이 있었나요? 다시 일으키는 순서를 적어 주시면 빨리 고칠 수 있어요."></textarea>
+		</label>
+		<label class="fb-field fb-version">
+			<span>앱 버전 <em>선택</em></span>
+			<input name="version" maxlength="20" autocomplete="off" placeholder="설정 › 업데이트에 보이는 번호 (예: 1.0.23)">
+		</label>
+		<!-- 사람에게는 보이지 않는 칸. 채워 오면 자동 글로 본다 -->
+		<label class="fb-trap" aria-hidden="true">웹사이트 <input name="website" tabindex="-1" autocomplete="off"></label>
+		<p class="fb-note">보낸 글은 <a href="https://github.com/deckoparty/decko/issues">GitHub 이슈</a>에 공개로 올라가요. 이름 · 연락처 같은 개인 정보는 적지 마세요. 보안 문제는 <a href="https://github.com/deckoparty/decko/security/advisories/new">비공개 보고</a>로 알려 주세요.</p>
+		<div class="fb-act">
+			<button class="btn btn-big" type="submit">보내기</button>
+			<p class="fb-msg" role="status" aria-live="polite"></p>
+		</div>
+	</form>
+	<div class="fb-done" hidden>
+		<h2>고마워요, 잘 받았어요</h2>
+		<p>보낸 글은 이슈로 올라갔어요. 답과 진행 상황은 여기서 볼 수 있어요.</p>
+		<p><a class="btn btn-big fb-link" href="https://github.com/deckoparty/decko/issues">이슈 보기</a></p>
+		<p><button class="fb-again" type="button">하나 더 보내기</button></p>
+	</div>
+</main>
+
+<footer class="foot">
+	<nav class="foot-links">
+		<a href="guide.html">사용 설명서</a>
+		<a href="changelog.html">업데이트 내역</a>
+		<a href="feedback.html">버그 · 제안</a>
+		<a href="https://github.com/deckoparty/decko">GitHub</a>
+	</nav>
+	<p class="foot-fine">MIT 라이선스 · Claude, PowerPoint는 각 회사의 상표예요.</p>
+</footer>
+
+</body>
+</html>
