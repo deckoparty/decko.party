@@ -21,6 +21,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
+<!-- 메뉴 페이지 사이를 끊김 없이: 마우스를 올리면 그 페이지를 미리 그려 둔다(Chrome · Edge) · 2026.12.04 -->
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/","/guide","/changelog","/feedback"]},"eagerness":"moderate"}]}</script>
 <script src="assets/gecko.js" defer></script>
 <script type="module" src="assets/main.js"></script>
 <script src="assets/snow.js" defer></script>
@@ -37,8 +39,8 @@
 	</a>
 	<nav class="nav">
 		<a href="./#features">기능</a>
-		<a href="guide.html" aria-current="page">사용 설명서</a>
-		<a href="changelog.html">업데이트 내역</a>
+		<a href="guide" aria-current="page">사용 설명서</a>
+		<a href="changelog">업데이트 내역</a>
 		<a href="./#faq">자주 묻는 질문</a>
 	</nav>
 	<a class="btn btn-small" href="https://github.com/deckoparty/decko/releases/latest" data-download="short">내려받기</a>
@@ -58,9 +60,9 @@
 
 <footer class="foot">
 	<nav class="foot-links">
-		<a href="guide.html">사용 설명서</a>
-		<a href="changelog.html">업데이트 내역</a>
-		<a href="feedback.html">버그 · 제안</a>
+		<a href="guide">사용 설명서</a>
+		<a href="changelog">업데이트 내역</a>
+		<a href="feedback">버그 · 제안</a>
 		<a href="https://github.com/deckoparty/decko">GitHub</a>
 	</nav>
 	<p class="foot-fine">MIT 라이선스 · Claude, PowerPoint는 각 회사의 상표예요.</p>
