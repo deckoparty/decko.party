@@ -44,7 +44,24 @@
 		return s;
 	};
 
-	let seen = null;
+	// 지금 읽는 갈래를 목차에서 밝힌다. 스크롤할 때 화면 위 4분의 1 선을 넘은 마지막 갈래.
+	// 목차를 눌러 가는 동안은 밝힘을 그대로 둔다 (2026.12.04 · 사용자: 1번에서 5번을 누르면 왼쪽이 2 · 3 · 4를 타고 내려온다. 오른쪽만 부드럽게, 왼쪽은 딱).
+	//   스크롤이 멈추면(0.15초 동안 움직임 없음) 다시 따라가되, 멈춘 순간에는 누른 갈래를 그대로 둔다(맨 끝 갈래는 위로 다 올라오지 못해 옆 갈래가 밝아졌다)
+	let links = new Map(), targets = [], jumping = false, jumpTimer = 0, frame = 0;
+	const mark = (id) => {
+		for (const [k, a] of links) a.classList.toggle("on", k === id);
+	};
+	const follow = () => {
+		frame = 0;
+		const line = innerHeight * 0.25;
+		let id = targets[0]?.id;
+		for (const t of targets) { if (t.getBoundingClientRect().top <= line) id = t.id; else break; }
+		if (id) mark(id);
+	};
+	addEventListener("scroll", () => {
+		if (jumping) { clearTimeout(jumpTimer); jumpTimer = setTimeout(() => { jumping = false; }, 150); return; }
+		if (!frame) frame = requestAnimationFrame(follow);
+	}, { passive: true });
 	const render = (md, first) => {
 		const html = DOMPurify.sanitize(marked.parse(tidy(md), { gfm: true }), { ADD_ATTR: ["target"] });
 		const box = document.createElement("div");
@@ -116,17 +133,9 @@
 		toc.innerHTML = '<p class="toc-k">' + (kind === "changelog" ? "버전" : "목차") + "</p>" +
 			items.map((x) => `<a href="#${x.id}">${x.text}</a>`).join("");
 
-		// 지금 읽는 갈래를 목차에서 밝힌다
-		const links = new Map([...toc.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
-		const targets = kind === "changelog" ? body.querySelectorAll(".release") : heads;
-		seen?.disconnect();
-		seen = new IntersectionObserver((es) => {
-			for (const e of es) if (e.isIntersecting) {
-				for (const a of links.values()) a.classList.remove("on");
-				links.get(e.target.id)?.classList.add("on");
-			}
-		}, { rootMargin: "-20% 0px -70% 0px" });
-		targets.forEach((t) => seen.observe(t));
+		links = new Map([...toc.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+		targets = [...(kind === "changelog" ? body.querySelectorAll(".release") : heads)];
+		follow();
 
 		// 목차를 누르면 그 자리로 바로 간다. 주소의 #만 바꾸고 브라우저에 맡기면 긴 페이지에서 부드러운 스크롤이 늦게 따라와 안 가는 것처럼 보였다
 		toc.onclick = (e) => {
@@ -135,9 +144,11 @@
 			if (!el) return;
 			e.preventDefault();
 			history.replaceState(null, "", a.getAttribute("href"));
+			jumping = true;
+			clearTimeout(jumpTimer);
+			jumpTimer = setTimeout(() => { jumping = false; }, 300); // 이미 그 자리라 스크롤이 없을 때
 			el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-			for (const x of links.values()) x.classList.remove("on");
-			a.classList.add("on");
+			mark(a.getAttribute("href").slice(1));
 		};
 
 		if (first && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
