@@ -139,7 +139,7 @@ kbd {
 /* 버전 목록이 길어도 스크롤 막대는 보이지 않게 (2026.12.03 · 사용자). 휠로는 그대로 내려간다 */
 .doc-toc::-webkit-scrollbar { display: none; }
 .toc-k { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
-.doc-toc a { padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; transition: color .15s, border-color .15s; }
+.doc-toc a { padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; }
 .doc-toc a:hover { color: var(--ink); }
 .doc-toc a.on { color: var(--ink); border-left-color: var(--coral); }
 .doc-loading { color: var(--muted); }
