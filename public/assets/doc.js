@@ -2,6 +2,7 @@
 //   글은 Decko 저장소 main 의 마크다운을 그때그때 읽어 그린다. 사이트를 다시 내지 않아도 새 버전 · 고친 설명이 바로 보인다.
 //   raw.githubusercontent.com 은 CORS 를 열어 두어 브라우저에서 바로 읽힌다. 실패하면 GitHub 의 원문으로 잇는다.
 //   그리기는 marked(마크다운 → HTML) 후 DOMPurify 로 거른다. 저장소 글이라도 페이지에 넣기 전에 거른다.
+//   2026.12.04 : 글이 오기 전 「불러오는 중이에요…」 줄을 걷었다(사용자). 메뉴를 누를 때마다 잠깐 번쩍였다. 실패하면 그때만 알린다.
 (() => {
 	const RAW = "https://raw.githubusercontent.com/deckoparty/decko/main/";
 	const BLOB = "https://github.com/deckoparty/decko/blob/main/";
