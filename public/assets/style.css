@@ -62,6 +62,9 @@ img { display: block; max-width: 100%; height: auto; }
 .btn:active { transform: translateY(0) scale(.97); }
 .btn-small { padding: 8px 16px; font-size: 14px; }
 .btn-big { padding: 16px 30px; font-size: 18px; }
+.btn .os { flex: none; width: 17px; height: 17px; fill: currentColor; }
+.btn-small .os { width: 13px; height: 13px; }
+.btn-small { gap: 7px; }
 
 /* ── 첫 화면 ──────────────────────────────── */
 .hero { max-width: var(--wide); margin: 0 auto; padding: clamp(96px, 12vh, 140px) 24px 40px; text-align: center; }
