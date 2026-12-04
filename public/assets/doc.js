@@ -14,7 +14,7 @@
 		changelog: { path: "CHANGELOG.md", base: "" },
 	};
 	// 이 사이트에 있는 문서는 사이트 안으로, 나머지는 GitHub 원문으로
-	const LOCAL = { "docs/guide.md": "guide.html", "CHANGELOG.md": "changelog.html", "README.md": "./" };
+	const LOCAL = { "docs/guide.md": "guide", "CHANGELOG.md": "changelog", "README.md": "./" };
 	const ALERT = { NOTE: "참고", TIP: "도움말", IMPORTANT: "중요", WARNING: "주의", CAUTION: "조심" };
 
 	const main = document.querySelector("[data-doc]");
