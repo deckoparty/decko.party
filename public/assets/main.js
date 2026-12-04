@@ -59,3 +59,18 @@ if (os) {
 		})
 		.catch(() => {});
 }
+
+// 사용 설명서 · 업데이트 내역 글을 쉬는 틈에 미리 받아 둔다 (2026.12.04 · 사용자). doc.js 가 같은 자리(localStorage)에서 꺼내 바로 그린다.
+//   그 페이지에서는 doc.js 가 직접 받으므로 건너뛴다. 받기에 실패해도 그 페이지에서 다시 받으니 그냥 둔다.
+if (!document.querySelector("[data-doc]")) {
+	const warm = () => {
+		for (const path of ["docs/guide.md", "CHANGELOG.md"]) {
+			fetch("https://raw.githubusercontent.com/deckoparty/decko/main/" + path, { cache: "no-cache" })
+				.then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+				.then((md) => { try { localStorage.setItem("decko-doc:" + path, md); } catch {} })
+				.catch(() => {});
+		}
+	};
+	if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 4000 });
+	else setTimeout(warm, 2000);
+}
