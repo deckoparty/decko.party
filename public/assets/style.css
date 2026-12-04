@@ -80,6 +80,8 @@ img { display: block; max-width: 100%; height: auto; }
 .stage { position: relative; margin: clamp(90px, 13vw, 150px) auto 0; }
 .perch { position: absolute; left: 63%; top: 9.8%; width: clamp(76px, 9vw, 120px); transform: translateY(-86%); z-index: 2; }
 .shot { width: 100%; border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 80px -30px rgba(0, 0, 0, .8); }
+/* 그림 두 장을 나란히 둔 것은 바탕이 투명해 그림자를 달면 빈 자리까지 상자가 진다 */
+.shot-bare { border-radius: 0; box-shadow: none; }
 
 /* ── 기능 ─────────────────────────────────── */
 .features { max-width: var(--wide); margin: 0 auto; padding: 80px 24px 40px; display: grid; gap: clamp(72px, 10vw, 130px); }
