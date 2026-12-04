@@ -17,7 +17,8 @@ for (const page of readdirSync(pub).filter((f) => f.endsWith(".html"))) {
 	const html = readFileSync(join(pub, page), "utf8");
 	for (const [, ref] of html.matchAll(/(?:src|href)="([^"#:]+?)(?:[?#][^"]*)?"/g)) {
 		if (ref.startsWith("//") || ref === "/" || ref === "./") continue;
-		if (!existsSync(join(pub, ref))) fail.push(`${page} 이 부르는 ${ref} 가 없다`);
+		// 2026.12.04 : 페이지 링크는 .html 없는 주소로 쓴다(guide.html 은 /guide 로 한 번 더 넘겨져 느렸다)
+		if (!existsSync(join(pub, ref)) && !existsSync(join(pub, ref + ".html"))) fail.push(`${page} 이 부르는 ${ref} 가 없다`);
 	}
 	// 2026.12.03 : 긴 대시는 AI 가 쓴 글 티가 난다고 해서 화면 글에 쓰지 않는다(Decko 저장소 글쓰기 규칙과 같다)
 	if (html.includes("—")) fail.push(`${page} 에 긴 대시(—)가 있다`);
