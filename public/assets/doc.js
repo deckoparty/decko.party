@@ -87,7 +87,11 @@
 
 		// 제목마다 id, 그리고 왼쪽 목차
 		const heads = [...box.querySelectorAll("h2")];
-		for (const h of heads) h.id = slug(h.textContent);
+		// 업데이트 내역은 버전으로 id 를 짓는다(v0-13-0). 점을 지우면 0.13.0 과 0.1.30 이 같은 「0130」이 되고, 숫자로 시작하는 id 는 다루기 까다롭다
+		const vid = (t) => { const m = t.match(/\d+(?:\.\d+)+/); return m ? "v" + m[0].replace(/\./g, "-") : slug(t); };
+		for (const h of heads) h.id = kind === "changelog" ? vid(h.textContent) : slug(h.textContent);
+		// 목차는 지금 잡아 둔다. 업데이트 내역에서는 아래에서 id 를 카드로 옮겨, 나중에 h.id 를 읽으면 비어 목차가 「#」로 걸렸다 (2026.12.04 · 사용자: 버전을 눌러도 안 간다)
+		const items = heads.map((h) => ({ id: h.id, text: h.textContent.trim() }));
 
 		// 업데이트 내역: 버전 하나를 카드 하나로, 맨 위는 「최신」
 		if (kind === "changelog") {
@@ -110,7 +114,7 @@
 
 		body.replaceChildren(...box.childNodes);
 		toc.innerHTML = '<p class="toc-k">' + (kind === "changelog" ? "버전" : "목차") + "</p>" +
-			heads.map((h) => `<a href="#${h.id}">${h.textContent.replace(/최신$/, "").trim()}</a>`).join("");
+			items.map((x) => `<a href="#${x.id}">${x.text}</a>`).join("");
 
 		// 지금 읽는 갈래를 목차에서 밝힌다
 		const links = new Map([...toc.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
@@ -123,6 +127,18 @@
 			}
 		}, { rootMargin: "-20% 0px -70% 0px" });
 		targets.forEach((t) => seen.observe(t));
+
+		// 목차를 누르면 그 자리로 바로 간다. 주소의 #만 바꾸고 브라우저에 맡기면 긴 페이지에서 부드러운 스크롤이 늦게 따라와 안 가는 것처럼 보였다
+		toc.onclick = (e) => {
+			const a = e.target.closest("a[href^='#']");
+			const el = a && document.getElementById(a.getAttribute("href").slice(1));
+			if (!el) return;
+			e.preventDefault();
+			history.replaceState(null, "", a.getAttribute("href"));
+			el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+			for (const x of links.values()) x.classList.remove("on");
+			a.classList.add("on");
+		};
 
 		if (first && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 	};
