@@ -146,6 +146,10 @@ kbd {
 .doc-loading a { color: var(--ink); }
 
 .doc-body { font-size: 16.5px; line-height: 1.75; }
+/* 두어 둔 글 없이 처음 읽을 때만 살짝 나타난다 (doc.js · 2026.12.04) */
+.doc-body.doc-in { animation: doc-in .28s ease-out; }
+@keyframes doc-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .doc-body.doc-in { animation: none; } }
 .doc-body > :first-child { margin-top: 0; }
 .doc-body h2 { margin: 64px 0 14px; font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; scroll-margin-top: 90px; }
 .doc-body h3 { margin: 32px 0 10px; font-size: 19px; font-weight: 750; letter-spacing: -.02em; }
