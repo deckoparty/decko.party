@@ -322,3 +322,27 @@ kbd {
 .top { view-transition-name: top; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* ── 요금제 ────────────────────────────── */
+.pricing { max-width: 900px; margin: 0 auto; padding: 120px 24px 0; text-align: center; scroll-margin-top: 60px; }
+.pricing h2 { margin: 0; font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -.03em; }
+.pricing-lead { text-wrap: balance; margin: 14px auto 36px; max-width: 560px; color: var(--muted); font-size: 18px; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; text-align: left; }
+.plan { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, .02); }
+.plan-cloud { border-color: rgba(249, 84, 59, .55); }
+.plan h3 { margin: 0; font-size: 18px; font-weight: 700; color: var(--muted); }
+.plan-price { margin: 10px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+.plan-note { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.plan ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; }
+.plan li { position: relative; padding-left: 22px; }
+.plan li::before { content: ""; position: absolute; left: 3px; top: .55em; width: 6px; height: 10px; border: solid var(--coral); border-width: 0 2px 2px 0; transform: translateY(-50%) rotate(45deg); }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.tier { display: grid; gap: 4px; padding: 18px 12px; border: 1px solid var(--line); border-radius: 16px; }
+.tier b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.tier span { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.pricing-fine { text-wrap: pretty; margin: 22px auto 0; max-width: 680px; color: var(--muted); font-size: 14.5px; }
+@media (max-width: 760px) {
+	.pricing { padding-top: 90px; }
+	.plans { grid-template-columns: 1fr; }
+	.pricing-lead { font-size: 16.5px; }
+}
