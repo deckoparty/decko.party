@@ -1,11 +1,39 @@
 import { API, REPO, installers, releaseFromApi } from "./public/assets/releases.js";
 
+const TORU_ASSETS = new Set([
+	"/assets/favicon.svg",
+	"/assets/toru-icon.png",
+	"/assets/universe.css",
+	"/media/universe-toru.webp",
+	"/media/universe-toru-og.png",
+]);
+
+// A separate marketing site on the same Worker, not an alias for Decko accounts,
+// billing, feedback or releases. Only the Toru page and its public art serve here.
+function toru(request, url, assets) {
+	if (!["GET", "HEAD"].includes(request.method)) {
+		return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+	}
+	if (url.pathname === "/toru" || url.pathname === "/toru/" || url.pathname === "/toru.html") {
+		url.pathname = "/";
+		return Response.redirect(url, 308);
+	}
+	if (url.pathname === "/") {
+		url.pathname = "/toru";
+		// Fetch through the static binding; the public URL stays at Toru's root.
+		return assets.fetch(new Request(url, request));
+	}
+	if (TORU_ASSETS.has(url.pathname)) return assets.fetch(request);
+	return new Response(null, { status: 404 });
+}
+
 // www.decko.party 로 온 것은 decko.party 로 넘기고, 나머지는 public/ 의 파일을 준다.
 //   주소가 둘로 갈리면 검색 결과 · 공유 미리보기가 나뉜다(index.html 의 canonical 도 맨 주소다).
 // 캐시 머리말도 여기서 단다. 파일보다 이 스크립트가 먼저 돌아(run_worker_first) public/_headers 는 듣지 않는다.
 export default {
 	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
+		if (url.hostname === "toru.decko.party") return toru(request, url, env.ASSETS);
 		if (url.hostname.startsWith("www.")) {
 			url.hostname = url.hostname.slice(4);
 			return Response.redirect(url.toString(), 301);

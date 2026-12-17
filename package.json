@@ -1,9 +1,11 @@
 {
 	"name": "decko-party",
 	"private": true,
+	"type": "module",
 	"scripts": {
 		"dev": "wrangler dev",
-		"check": "node scripts/check.mjs && wrangler deploy --dry-run",
+		"render": "node scripts/render-universe.mjs",
+		"check": "node scripts/render-universe.mjs --check && node scripts/check.mjs && node --test scripts/universe-routes.test.mjs && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy"
 	},
 	"devDependencies": {

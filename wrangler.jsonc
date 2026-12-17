@@ -17,6 +17,7 @@
 	// 도메인 DNS 는 Cloudflare 에 있다. 사용자 도메인으로 붙이면 Cloudflare 가 DNS 레코드와 인증서를 알아서 만든다
 	"routes": [
 		{ "pattern": "decko.party", "custom_domain": true },
-		{ "pattern": "www.decko.party", "custom_domain": true }
+		{ "pattern": "www.decko.party", "custom_domain": true },
+		{ "pattern": "toru.decko.party", "custom_domain": true }
 	]
 }
