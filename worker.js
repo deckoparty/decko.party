@@ -4,8 +4,13 @@ const TORU_ASSETS = new Set([
 	"/assets/favicon.svg",
 	"/assets/toru-icon.png",
 	"/assets/universe.css",
+	"/assets/product-motion.js",
 	"/media/universe-toru.webp",
 	"/media/universe-toru-og.png",
+	"/media/toru-tour.mp4",
+	"/media/toru-tour.gif",
+	"/media/toru-work.webp",
+	"/media/toru-work-og.png",
 ]);
 
 // A separate marketing site on the same Worker, not an alias for Decko accounts,

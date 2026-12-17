@@ -1,13 +1,13 @@
 # 덱코 유니버스
 
-[덱코 유니버스](https://decko.party/)는 발표 자료를 만드는 덱코 PPT, 에이전트 작업실 [또르](https://toru.decko.party/), 작은 섬 생활 게임 [덱코랜드](https://land.decko.party/)를 소개합니다.
+[덱코 유니버스](https://decko.party/)는 발표 자료를 만드는 덱코 PPT, 에이전트 작업실 [또르](https://toru.decko.party/), 작은 섬 생활 게임 [덱코랜드](https://decko.party/deckoland)를 소개합니다. 덱코랜드 웹 게임은 [기존 주소](https://land.decko.party/)에서 열립니다.
 
 | 파일 | 역할 |
 |---|---|
 | `content/universe.mjs` | 유니버스 앱의 이름, 설명, 대표 화면, 현재 지원 범위와 덱코 PPT 월 요금표 |
-| `scripts/render-universe.mjs` | 앱 목록을 정적 HTML 두 페이지로 렌더합니다. 브라우저 JS가 없어도 소개와 요금표를 읽을 수 있습니다. |
-| `public/assets/universe.css` | 두 랜딩의 모바일·데스크톱 레이아웃과 시스템 테마 |
-| `public/media/` | 실제 실행 화면. 공개 버전이 아닌 경우 개발 화면이라고 표시합니다. |
+| `scripts/render-universe.mjs` | 홈 템플릿과 앱 목록에서 정적 HTML 세 페이지를 만듭니다. 브라우저 JS가 없어도 소개와 요금표를 읽을 수 있습니다. |
+| `public/assets/universe.css` | 원래 덱코 홈과 제품 소개의 모바일·데스크톱 레이아웃 |
+| `public/media/` | 실제 실행 및 작업 화면. 또르의 영상은 짧은 자동 재생과 사용자가 열 수 있는 GIF로 제공합니다. |
 | `public/assets/main.js` | 덱코 PPT 내려받기 링크를 최신 지원 플랫폼 설치 파일에 연결 |
 | `worker.js`, `wrangler.jsonc` | 기존 Worker·캐시·릴리즈 처리와 두 랜딩 도메인 |
 | `brand/org-avatar.png` | GitHub 조직 아이콘 원본. 웹 배포에는 포함되지 않습니다. |
@@ -16,8 +16,8 @@
 
 ```sh
 npm ci
-npm run render   # 앱 목록·텍스트 수정 후 public/index.html과 public/toru.html 갱신
-npm run dev      # http://localhost:8787, 또르 미리보기는 /toru
+npm run render   # 앱 목록·텍스트 수정 후 public/의 세 소개 페이지 갱신
+npm run dev      # http://localhost:8787, 또르 /toru, 덱코랜드 /deckoland
 npm run check    # 생성 파일 일치, 문법·링크·라우팅 검사, Cloudflare dry-run
 ```
 
@@ -27,4 +27,4 @@ npm run check    # 생성 파일 일치, 문법·링크·라우팅 검사, Cloud
 
 갈래에서 PR을 올립니다. 검사를 통과해 `main`에 들어가면 기존 `site` 워크플로가 세 커스텀 도메인에 배포합니다. `toru.decko.party/`가 또르의 정식 주소이며, `decko.party/toru`에도 같은 페이지가 있습니다. `toru.decko.party`에는 또르 소개와 전용 정적 파일만 열립니다. 덱코 PPT의 내려받기·지원·결제 주소는 기존대로 둡니다.
 
-배포 직후 두 랜딩이 HTTP 200인지와 기존 가이드·업데이트·결제 페이지를 확인합니다. 호스트 라우팅 문제가 생기면 이전 소스/도메인 설정으로 되돌리는 PR을 내고 같은 검사를 거칩니다.
+배포 직후 덱코 홈·또르·덱코랜드 소개가 HTTP 200인지와 기존 가이드·업데이트·결제 페이지를 확인합니다. 호스트 라우팅 문제가 생기면 이전 소스/도메인 설정으로 되돌리는 PR을 내고 같은 검사를 거칩니다.

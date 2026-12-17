@@ -26,10 +26,13 @@ if (os) {
 		for (const link of links) {
 			if (asset) {
 				link.href = asset.url;
-				put(link, link.dataset.download === "short" ? label.replace("용 내려받기", "") : label);
+				const variant = link.dataset.download;
+				put(link, variant === "short" ? label.replace("용 내려받기", "") : variant === "home" && os === "macos" ? "Mac용 내려받기" : label);
+				if (variant === "home" && os === "macos") link.title = label;
 			} else {
 				link.href = link.dataset.releasePage;
 				link.textContent = "내려받기";
+				link.removeAttribute("title");
 			}
 		}
 		if (meta) {

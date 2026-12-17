@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import worker from "../worker.js";
 import { apps, cloudPlans } from "../content/universe.mjs";
@@ -31,15 +31,15 @@ test("Toru root serves its own static page and HEAD without changing public URLs
 
 test("Toru serves only its marketing data and does not acquire the release, checkout or feedback routes", async () => {
 	const { seen, get } = fixture();
-	for (const path of ["/api/feedback", "/release.json", "/checkout/", "/checkout/deckoland/", "/guide", "/media/app.webp", "/toru/extra"]) {
+	for (const path of ["/api/feedback", "/release.json", "/checkout/", "/checkout/deckoland/", "/guide", "/deckoland", "/media/app.webp", "/toru/extra"]) {
 		assert.equal((await get("https://toru.decko.party" + path)).status, 404, path);
 	}
 	assert.equal((await get("https://toru.decko.party/api/feedback", { method: "POST" })).status, 405);
 	assert.equal(seen.length, 0);
-	for (const path of ["/assets/universe.css", "/assets/favicon.svg", "/assets/toru-icon.png", "/media/universe-toru.webp", "/media/universe-toru-og.png"]) {
+	for (const path of ["/assets/universe.css", "/assets/favicon.svg", "/assets/toru-icon.png", "/assets/product-motion.js", "/media/toru-work.webp", "/media/toru-work-og.png", "/media/toru-tour.mp4", "/media/toru-tour.gif"]) {
 		assert.equal((await get("https://toru.decko.party" + path)).status, 200, path);
 	}
-	assert.equal(seen.length, 5);
+	assert.equal(seen.length, 8);
 });
 
 test("Toru compatibility links and www retain their canonical redirects", async () => {
@@ -57,27 +57,37 @@ test("Toru compatibility links and www retain their canonical redirects", async 
 
 test("Decko site keeps its ordinary routes and confines the existing feedback endpoint", async () => {
 	const { seen, get } = fixture();
-	for (const path of ["/", "/toru", "/checkout/", "/checkout/deckoland/", "/guide", "/changelog", "/feedback"]) {
+	for (const path of ["/", "/toru", "/deckoland", "/checkout/", "/checkout/deckoland/", "/guide", "/changelog", "/feedback"]) {
 		assert.equal(await (await get("https://decko.party" + path)).text(), path);
 	}
 	assert.equal((await get("https://decko.party/api/feedback")).status, 405);
 	const media = await get("https://decko.party/media/universe-toru.webp");
 	assert.equal(media.headers.get("Cache-Control"), "public, max-age=86400");
-	assert.equal(seen.length, 8);
+	assert.equal(seen.length, 9);
 });
 
 test("registry renders the real product/platform status and exact monthly storage plans", async () => {
 	const home = await readFile("public/index.html", "utf8");
 	const landing = await readFile("public/toru.html", "utf8");
+	const game = await readFile("public/deckoland.html", "utf8");
 	assert.equal(new Set(apps.map(app => app.id)).size, apps.length);
 	assert.deepEqual(cloudPlans.map(plan => [plan.quota, plan.month]), [["10", "2,900"], ["50", "5,900"], ["100", "9,900"]]);
 	for (const app of apps) {
 		assert.ok(home.includes(app.name));
 	}
 	assert.match(home, /data-download/);
-	assert.match(home, /개발 빌드 · 예시 프로젝트/);
-	assert.match(home, /웹 · 바로 플레이/);
+	assert.equal((home.match(/class="faq-item"/g) ?? []).length, 9);
+	assert.equal((home.match(/data-download/g) ?? []).length, 1);
+	assert.match(home, /gecko-hero/);
+	assert.match(home, /assets\/snow\.js/);
+	assert.match(home, /href="\/deckoland"/);
+	assert.match(game, /href="https:\/\/land\.decko\.party\/"/);
+	assert.doesNotMatch(home + landing + game, /발표, 작업,|AI로 초안을|마지막 결정은 내가|개발 빌드 · 예시 프로젝트|class="edition"/);
 	assert.match(home, /href="https:\/\/toru\.decko\.party\/"/);
-	assert.match(landing, /데스크톱 앱 · 개발 중/);
+	assert.match(landing, /출시 준비 중/);
+	assert.match(landing, /preload="none"/);
+	assert.match(landing, /toru-tour\.gif/);
+	assert.ok((await stat("public/media/toru-tour.gif")).size < 700 * 1024);
+	assert.ok((await stat("public/media/toru-tour.mp4")).size < 400 * 1024);
 	assert.doesNotMatch(landing, /\bdata-download\b/);
 });
