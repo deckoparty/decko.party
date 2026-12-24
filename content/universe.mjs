@@ -37,7 +37,7 @@ export const apps = [
     cta: "ray 둘러보기", shot: "/media/ray-home.webp",
     name: "ray", description: "레이는 대화로 파일을 찾는 Windows 파일 탐색기입니다. 날짜와 종류로 결과를 좁히고 파일이 있는 폴더를 바로 여세요.",
     link: "/ray", platforms: ["Windows x64"],
-    download: "https://github.com/deckoparty/filedesk/releases/latest",
+    releases: "https://github.com/deckoparty/ray/releases/latest",
     image: "/media/ray-home.webp", width: 1535, height: 947,
     alt: "파란 가오리 레이와 ‘어떤 파일을 찾으세요?’ 입력창이 있는 AI 찾기 화면.",
   },
