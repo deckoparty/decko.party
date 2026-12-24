@@ -1,6 +1,6 @@
 # decko.party
 
-[decko.party](https://decko.party/) 첫 화면은 서비스를 한곳에 모은 곳입니다. 덱코 PPT [소개 · 내려받기](https://decko.party/decko), 에이전트 작업실 [Toru](https://toru.decko.party/), 섬 생활 게임 [덱코랜드](https://decko.party/deckoland), 파일 탐색기 [filedesk](https://github.com/deckoparty/filedesk)로 이어집니다.
+[decko.party](https://decko.party/) 첫 화면은 서비스를 한곳에 모은 곳입니다. 덱코 PPT [소개 · 내려받기](https://decko.party/decko), 에이전트 작업실 [Toru](https://toru.decko.party/), 섬 생활 게임 [덱코랜드](https://decko.party/deckoland), 파일 탐색기 [레이(ray)](https://decko.party/ray)로 이어집니다.
 
 | 파일 | 역할 |
 |---|---|
@@ -18,7 +18,7 @@
 ```sh
 npm ci
 npm run render   # 앱 목록·텍스트 수정 후 public/의 네 페이지 갱신
-npm run dev      # http://localhost:8787, Toru /toru, 덱코랜드 /deckoland
+npm run dev      # http://localhost:8787, Toru /toru, 덱코랜드 /deckoland, 레이 /ray
 npm run check    # 생성 파일 일치, 문법·링크·라우팅 검사, Cloudflare dry-run
 ```
 
