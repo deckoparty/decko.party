@@ -7,7 +7,7 @@
 .skip-link:focus { translate: none; }
 .decko-home .top .nav { align-items: center; }
 .decko-home .nav a { display: inline-flex; align-items: center; min-height: 42px; }
-.decko-home :is(#features,#pricing,#apps,#faq) { scroll-margin-top: 85px; }
+.decko-home :is(#features,#pricing,#faq) { scroll-margin-top: 85px; }
 .decko-home .hero {
 	position: relative; isolation: isolate; overflow: clip;
 	padding-top: clamp(74px, 9vh, 100px); padding-bottom: 36px;
@@ -25,27 +25,6 @@
 .decko-home .feature picture { min-width: 0; }
 .decko-home .pricing { padding-top: clamp(60px, 9vw, 107px); }
 .decko-home .faq { padding-top: clamp(110px, 13vw, 162px); }
-.family { max-width: var(--wide); margin: auto; padding: clamp(56px, 8vw, 106px) 24px 0; }
-.family h2 { margin: 0 0 21px; font-size: clamp(29px, 4vw, 41px); letter-spacing: -.04em; }
-.family-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 255px),1fr)); gap: 13px; }
-.family-app {
-	min-width: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr;
-	border: 1px solid #362b25; border-radius: 17px; background: #211a17; text-decoration: none;
-	transition: border-color .2s ease, translate .2s ease;
-}
-.family-app:hover { border-color: #a08372; translate: 0 -2px; }
-.family-toru { border-color: #313a37; background: #1c2523; }
-.family-land { border-color: #374235; background: #252c20; }
-.family-preview { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16/9; background: #13110f; }
-.family-preview img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
-.family-decko .family-preview img { object-fit: contain; padding: 10px; }
-.family-label { padding: 15px 17px 17px; }
-.family-label p,.family-label h3 { margin: 0; }
-.family-label h3 { letter-spacing: -.035em; line-height: 1.28; font-weight: 760; font-size: 22px; }
-.family-label p:not(.product-platforms) { margin-top: 4px; color: #d5ccc4; font-size: 14px; }
-.family-label .product-platforms { margin-top: 9px; color: #b6aca1; font-size: 12px; display: flex; flex-wrap: wrap; gap: 2px 9px; }
-.product-platforms span { white-space: nowrap; }
-
 /* Toru and Deckoland are quiet standalone product pages, not dashboards. */
 .product-page {
 	color-scheme: dark;
@@ -121,14 +100,6 @@
 	.decko-home .hero { padding-top: clamp(50px,9.5vh,76px); }
 	.decko-home .feature h2 { font-size: 25px; }
 	.decko-home .feature p { margin-top: 7px; }
-	.family-list { grid-template-columns: minmax(0,1fr); gap: 10px; }
-	.family-app { grid-template: auto / clamp(104px,29vw,176px) minmax(0,1fr); align-items: stretch; }
-	.family-preview { width: 100%; height: 100%; aspect-ratio: auto; }
-	.family-preview img { object-fit: cover; }
-	.family-decko .family-preview img { padding: 6px; }
-	.family-label { padding: 12px 12px 13px; }
-	.family-label h3 { font-size: 19px; }
-	.family-label .product-platforms { margin-top: 5px; }
 	.product-icon { width: 55px; height: 55px; }
 }
 @media (max-width: 370px) {
@@ -139,7 +110,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
 	@view-transition { navigation: none; }
-	.family-app { transition: none; }
-	.family-app:hover { translate: none; }
 	.motion-view .toru-video { transition: none; }
 }

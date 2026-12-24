@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>decko.party</title>
+<meta name="description" content="발표 자료 앱 덱코, 에이전트 작업실 Toru, 섬 생활 게임 덱코랜드, 파일 탐색기 filedesk. decko.party가 만드는 서비스를 한곳에서 만나요.">
+<meta name="theme-color" content="#f5f6fb">
+<link rel="canonical" href="https://decko.party/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://decko.party/">
+<meta property="og:title" content="decko.party">
+<meta property="og:description" content="decko.party가 만드는 서비스를 한곳에서 만나요.">
+<meta property="og:image" content="https://decko.party/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/portal.css">
+<!-- 예전 홈 주소의 칸(#pricing 등)으로 온 링크는 덱코 페이지로 옮긴다 -->
+<script>if (/^#(features|pricing|faq)$/.test(location.hash)) location.replace("/decko" + location.hash);</script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":["/decko"]},"eagerness":"moderate"}]}</script>
+<script src="assets/portal.js" defer></script>
+</head>
+<body class="portal">
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+	<a class="brand" href="/" aria-label="decko.party 처음으로">
+		<span class="brand-name">decko.party</span>
+	</a>
+</header>
+
+<main id="main">
+	<h1 class="sr-only">decko.party의 서비스</h1>
+	<section class="showcase" aria-label="대표 화면">
+		<div class="slides">
+@@slides@@
+		</div>
+		<div class="tabs" role="group" aria-label="서비스 고르기" hidden>
+@@tabs@@
+		</div>
+	</section>
+
+	<section class="all" id="apps" aria-labelledby="all-title">
+		<h2 id="all-title">전체 서비스</h2>
+		<div class="logos">
+@@cards@@
+		</div>
+	</section>
+</main>
+
+<footer class="foot">
+	<nav class="foot-links">
+		<a href="https://github.com/deckoparty">GitHub</a>
+		<a href="feedback">덱코 버그 · 제안</a>
+	</nav>
+	<p class="foot-fine">© decko.party</p>
+</footer>
+
+</body>
+</html>
