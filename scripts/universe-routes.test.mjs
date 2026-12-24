@@ -74,7 +74,9 @@ test("registry renders the real product/platform status and exact monthly storag
 	const ray = await readFile("public/ray.html", "utf8");
 	assert.ok(portal.includes('href="/ray"'));
 	assert.doesNotMatch(portal, /filedesk/i);
-	assert.ok(ray.includes('href="https://github.com/deckoparty/filedesk/releases/latest"'));
+	assert.ok(ray.includes('class="download" href="https://github.com/deckoparty/ray/releases/latest/download/ray-x64-setup.exe"'));
+	assert.ok(ray.includes('href="https://github.com/deckoparty/ray/releases/latest">GitHub 릴리스'));
+	assert.doesNotMatch(ray, /deckoparty\/filedesk|@@\w+@@/);
 	for (const view of ["home", "results", "files"]) assert.ok(ray.includes("/media/ray-" + view + ".webp"));
 	const game = await readFile("public/deckoland.html", "utf8");
 	assert.equal(new Set(apps.map(app => app.id)).size, apps.length);
