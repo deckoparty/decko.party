@@ -19,7 +19,7 @@ const leaf = ({a, canonical, og, icon, title, body, help, js = ""}) => `<!doctyp
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(a.description)}">
-<meta name="theme-color" content="${a.id === "toru" ? "#1b2221" : "#19251e"}">
+<meta name="theme-color" content="${a.id === "toru" ? "#1b2221" : "#c3df42"}">
 <title>${esc(title)}</title>
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="${icon}">
@@ -29,14 +29,14 @@ const leaf = ({a, canonical, og, icon, title, body, help, js = ""}) => `<!doctyp
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/universe.css">
+<link rel="stylesheet" href="/assets/${a.id === "land" ? "deckoland" : "universe"}.css">
 ${js}
 </head>
 <body class="product-page product-${esc(a.id)}">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="product-header">
 	<a class="product-family-link" href="https://decko.party/#apps"><img src="/assets/favicon.svg" width="29" height="29" alt="">덱코 유니버스</a>
-	<a class="product-header-link" href="${a.id === "toru" ? "#tour" : a.play}">${a.id === "toru" ? "작업 화면" : "플레이"}</a>
+	<a class="product-header-link" href="${a.id === "toru" ? "#tour" : "#life"}">${a.id === "toru" ? "작업 화면" : "섬 생활 둘러보기"}</a>
 </header>
 <main id="main" class="product-main">
 ${body}
@@ -67,17 +67,44 @@ const toruHome = leaf({
 	</figure>`,
   help: '',
 });
+const playLand = `<a class="play" href="${esc(land.play)}">웹에서 플레이</a>`;
 const landHome = leaf({
-  a: land, canonical: "https://decko.party/deckoland", og: "https://decko.party/media/universe-land.webp",
-  icon: "/assets/favicon.svg", title: "덱코랜드 · 섬 생활 게임",
-  body: `	<div class="product-intro">
-		<h1>덱코랜드</h1>
-		<p class="product-subtitle">${esc(land.description)}</p>
-		<a class="product-play" href="${land.play}">웹에서 플레이</a>
-	</div>
-	<figure class="product-visual">
-		${picture(land, 'fetchpriority="high" decoding="async"')}
-	</figure>`,
+  a: land, canonical: "https://decko.party/deckoland", og: "https://decko.party/media/land/river-village.webp",
+  icon: land.logo, title: "덱코랜드 · 섬 생활 게임",
+  body: `	<section class="village" aria-labelledby="title">
+		<img class="map" src="/media/land/river-village.webp" fetchpriority="high" alt="">
+		<div class="welcome">
+			<img class="decko" src="/media/land/decko.webp" alt="">
+			<h1 id="title">덱코랜드</h1>
+			<p>친구와 한 마을에 사는 섬 생활 게임</p>
+			${playLand}
+		</div>
+		${[0,1,2,3].map(i => `<img class="neighbor n${i}" src="/media/land/neighbor${i}.webp" alt="">`).join("\n\t\t")}
+	</section>
+	<section id="life" aria-labelledby="day">
+		<h2 id="day">오늘은 섬에서 뭘 할까?</h2>
+		<div class="story">
+			<figure>${picture(land, 'loading="lazy"')}</figure>
+			<div>
+				<h3>밭에 물을 주고, 강가로</h3>
+				<p>집 앞에 씨앗을 심고 물을 줘요. 작물이 자라는 동안 과수원에서 열매를 따거나 강에 낚싯대를 드리워 보세요.</p>
+				<p>오늘 잡은 물고기는 낚시 수첩에 남아요.</p>
+			</div>
+		</div>
+		<div class="story room">
+			<img src="/media/land/home-cutaway.webp" width="1254" height="1254" loading="lazy" alt="다락 창가에 작은 책상이 놓인 빨간 지붕 집">
+			<div>
+				<h3>창가엔 뭘 놓을까?</h3>
+				<p>마음에 드는 곳에 집을 짓고 가구를 들여요. 방에 망원경을 놓으면 섬 위로 흘러가는 구름을 볼 수 있어요.</p>
+			</div>
+		</div>
+	</section>
+	<section class="invite" aria-labelledby="friends">
+		<div class="cast">${[0,1,2,3].map(i => `<img src="/media/land/neighbor${i}.webp" alt="">`).join("")}</div>
+		<h2 id="friends">우리 마을로 이사 올래?</h2>
+		<p>처음엔 네 이웃이 기다리고 있어요.<br>온라인 마을에서 메뉴의 ‘친구 초대’를 열고 링크를 보내면 친구도 이웃이 돼요.</p>
+		${playLand}
+	</section>`,
   help: '\n\t<a href="https://github.com/deckoparty/deckoland-showcase">GitHub</a>',
 });
 
