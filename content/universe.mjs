@@ -31,14 +31,15 @@ export const apps = [
     alt: "작은 덱코가 강가와 과수원 사이에 서 있는 덱코랜드 플레이 화면.",
   },
   {
-    id: "filedesk", genre: "도구", headline: "폴더를 뒤지지 않고 대화로 찾는 파일 탐색기",
-    summary: "흩어진 문서의 판을 한 줄로 묶어 보고 정리하는 Windows 앱이에요.",
-    logo: "/assets/logo-filedesk.png",
-    cta: "filedesk 내려받기", shot: "/media/filedesk.webp",
-    name: "filedesk", description: "Windows 파일 탐색기",
-    link: "https://github.com/deckoparty/filedesk/releases/latest", platforms: ["Windows x64"],
-    image: "/media/filedesk.webp", width: 1440, height: 900,
-    alt: "filedesk의 어두운 테마 화면. 폴더와 문서 목록이 보인다.",
+    id: "ray", genre: "도구", headline: "기억나는 말로 찾는 파일 탐색기",
+    summary: "레이에게 “최근 7일 수정한 문서”라고 물어보세요. 찾은 파일을 바로 열거나 그 폴더로 갈 수 있어요.",
+    logo: "/assets/logo-ray.png",
+    cta: "ray 둘러보기", shot: "/media/ray-home.webp",
+    name: "ray", description: "레이는 대화로 파일을 찾는 Windows 파일 탐색기입니다. 날짜와 종류로 결과를 좁히고 파일이 있는 폴더를 바로 여세요.",
+    link: "/ray", platforms: ["Windows x64"],
+    download: "https://github.com/deckoparty/filedesk/releases/latest",
+    image: "/media/ray-home.webp", width: 1535, height: 947,
+    alt: "파란 가오리 레이와 ‘어떤 파일을 찾으세요?’ 입력창이 있는 AI 찾기 화면.",
   },
 ];
 

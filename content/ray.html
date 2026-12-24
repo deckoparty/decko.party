@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ray · 레이, 대화로 찾는 Windows 파일 탐색기</title>
+<meta name="description" content="@@description@@">
+<meta name="theme-color" content="#eff7ff">
+<link rel="canonical" href="https://decko.party/ray">
+<link rel="icon" href="/assets/ray.svg">
+<meta property="og:title" content="ray · 레이, 대화로 찾는 파일 탐색기">
+<meta property="og:description" content="@@description@@">
+<meta property="og:url" content="https://decko.party/ray">
+<meta property="og:image" content="https://decko.party/media/ray-home.webp">
+<link rel="stylesheet" href="/assets/ray.css">
+</head>
+<body>
+<header><a href="/#apps"><img src="/assets/favicon.svg" width="26" height="26" alt="">덱코 유니버스</a><a href="#tour">작업 화면 보기 ↓</a></header>
+<main>
+<section class="intro">
+  <div class="tide" aria-hidden="true">
+    <svg viewBox="0 0 1200 460" preserveAspectRatio="none">
+      <defs><path id="current" d="M-10 100 Q180 40 340 231 T810 245 T1210 135"/></defs>
+      <use href="#current"/><use href="#current" y="20"/><use href="#current" y="44"/><use href="#current" y="73"/><use href="#current" y="108"/>
+    </svg>
+  </div>
+  <h1><img src="/assets/ray.svg" width="178" height="122" alt="">ray</h1>
+  <h2>기억나는 말로 파일을 찾아요.</h2>
+  <p>“최근 7일 수정한 문서 찾아줘.”<br>레이가 이 PC에서 찾은 파일을 보여줘요.</p>
+  <a class="download" href="@@download@@"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Windows용 ray 받기</a>
+  <small>Windows 10 · 11 x64 &nbsp; / &nbsp; 기존 이름 filedesk</small>
+</section>
+<section id="tour" aria-label="레이 작업 화면">
+  <fieldset>
+    <legend>예시 파일로 보는 검색 과정</legend>
+    <input type="radio" name="view" id="ask" checked><label for="ask">AI 찾기</label>
+    <input type="radio" name="view" id="find"><label for="find">검색 결과</label>
+    <input type="radio" name="view" id="open"><label for="open">탐색기</label>
+    <figure><a href="/media/ray-home.webp">@@home@@</a><figcaption>날짜나 파일 이름을 적어 보세요. 이름과 간단한 조건은 ‘기기 내 검색’으로도 찾을 수 있어요.</figcaption></figure>
+    <figure><a href="/media/ray-results.webp"><img src="/media/ray-results.webp" width="1535" height="947" alt="최근 7일 수정한 문서 5개와 사업계획서의 파일 경로"></a><figcaption>“그중 PDF만 보여줘”로 결과를 좁히거나, 파일 옆 폴더 아이콘으로 저장 위치를 확인하세요.</figcaption></figure>
+    <figure><a href="/media/ray-files.webp"><img src="/media/ray-files.webp" width="1535" height="947" alt="검색 결과에서 연 문서 폴더의 파일 목록과 메모, 색 표시"></a><figcaption>‘폴더 열기’로 옆 파일까지 살펴보세요. <kbd>Ctrl + J</kbd>를 누르면 대화로 돌아갑니다.</figcaption></figure>
+  </fieldset>
+</section>
+<section class="notes">
+  <h2>레이와 파일 찾기</h2>
+  <details><summary>AI 없이도 쓸 수 있나요?</summary><p>네. 입력창 아래에서 ‘기기 내 검색’을 선택하세요. 파일 이름, 확장자, 날짜처럼 간단한 조건은 이 PC에서 처리합니다.</p></details>
+  <details><summary>대화로 검색하려면 무엇이 필요한가요?</summary><p>PC에 설치하고 로그인한 Codex, Claude 또는 Pi를 선택하세요. 선택한 도구가 질문을 검색 조건으로 바꾸면 레이가 PC에서 파일을 찾습니다.</p></details>
+  <details><summary>파일 이름이 기억나지 않으면요?</summary><p>“최근 7일 수정한 문서”처럼 날짜와 종류부터 적어 보세요. 본문 색인을 켜 두었다면 “본문에 계약이 들어간 PDF”처럼 내용으로도 찾을 수 있어요.</p></details>
+  <details><summary>내려받는 파일에 filedesk라고 적혀 있어요.</summary><p>filedesk의 새 이름이 ray입니다. GitHub 릴리스에서 이름이 <code>x64-setup.exe</code>로 끝나는 Windows 설치 파일을 받으세요. 이전 버전에는 예전 이름과 아이콘이 표시됩니다.</p></details>
+</section>
+</main>
+<footer><a href="/#apps"><img src="/assets/ray.svg" width="46" height="32" alt="">덱코 유니버스</a><a href="@@download@@">GitHub 릴리스 ↗</a></footer>
+</body></html>

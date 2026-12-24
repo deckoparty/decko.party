@@ -57,19 +57,25 @@ test("Toru compatibility links and www retain their canonical redirects", async 
 
 test("Decko site keeps its ordinary routes and confines the existing feedback endpoint", async () => {
 	const { seen, get } = fixture();
-	for (const path of ["/", "/decko", "/toru", "/deckoland", "/checkout/", "/checkout/deckoland/", "/guide", "/changelog", "/feedback"]) {
+	const paths = ["/", "/decko", "/toru", "/deckoland", "/ray", "/checkout/", "/checkout/deckoland/", "/guide", "/changelog", "/feedback"];
+	for (const path of paths) {
 		assert.equal(await (await get("https://decko.party" + path)).text(), path);
 	}
 	assert.equal((await get("https://decko.party/api/feedback")).status, 405);
 	const media = await get("https://decko.party/media/universe-toru.webp");
 	assert.equal(media.headers.get("Cache-Control"), "public, max-age=86400");
-	assert.equal(seen.length, 10);
+	assert.equal(seen.length, paths.length + 1); // ordinary routes and one media request
 });
 
 test("registry renders the real product/platform status and exact monthly storage plans", async () => {
 	const home = await readFile("public/decko.html", "utf8");
 	const portal = await readFile("public/index.html", "utf8");
 	const landing = await readFile("public/toru.html", "utf8");
+	const ray = await readFile("public/ray.html", "utf8");
+	assert.ok(portal.includes('href="/ray"'));
+	assert.doesNotMatch(portal, /filedesk/i);
+	assert.ok(ray.includes('href="https://github.com/deckoparty/filedesk/releases/latest"'));
+	for (const view of ["home", "results", "files"]) assert.ok(ray.includes("/media/ray-" + view + ".webp"));
 	const game = await readFile("public/deckoland.html", "utf8");
 	assert.equal(new Set(apps.map(app => app.id)).size, apps.length);
 	assert.deepEqual(cloudPlans.map(plan => [plan.quota, plan.month]), [["10", "2,900"], ["50", "5,900"], ["100", "9,900"]]);

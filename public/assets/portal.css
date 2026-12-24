@@ -13,7 +13,7 @@ body.portal {
 .slide-decko, .tab-decko, .app-decko { --accent: #d63a22; --accent-ink: #fff; }
 .slide-toru, .tab-toru, .app-toru { --accent: #137a63; --accent-ink: #fff; }
 .slide-land, .tab-land, .app-land { --accent: #9a5b00; --accent-ink: #fff; }
-.slide-filedesk, .tab-filedesk, .app-filedesk { --accent: #3154d4; --accent-ink: #fff; }
+.slide-ray, .tab-ray, .app-ray { --accent: #305ca9; --accent-ink: #fff; }
 
 .showcase { max-width: var(--wide); margin: 0 auto; padding: 24px 24px 0; }
 .slides { display: grid; gap: 14px; }
