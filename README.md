@@ -2,6 +2,8 @@
 
 [decko.party](https://decko.party/) 첫 화면은 서비스를 한곳에 모은 곳입니다. 덱코 PPT [소개 · 내려받기](https://decko.party/decko), 에이전트 작업실 [Toru](https://toru.decko.party/), 섬 생활 게임 [덱코랜드](https://decko.party/deckoland), 파일 탐색기 [레이(ray)](https://decko.party/ray)로 이어집니다.
 
+`/ray`의 검색 체험은 `public/assets/ray.js`에 있는 예시 파일만 검색합니다. 검색어를 저장하거나 서버로 보내지 않습니다. `content/ray.html`을 고친 뒤 `npm run render`로 공개 페이지를 갱신합니다.
+
 | 파일 | 역할 |
 |---|---|
 | `content/universe.mjs` | 첫 화면에 나오는 서비스의 이름, 설명, 로고, 미리 보기와 덱코 PPT 월 요금표 |
