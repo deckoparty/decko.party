@@ -7,10 +7,10 @@
 | 파일 | 역할 |
 |---|---|
 | `content/universe.mjs` | 첫 화면에 나오는 서비스의 이름, 설명, 로고, 미리 보기와 덱코 PPT 월 요금표 |
-| `scripts/render-universe.mjs` | `content/portal.html`(첫 화면), `content/decko-home.html`(`/decko`)과 앱 목록에서 정적 HTML 네 페이지를 만듭니다. 브라우저 JS가 없어도 소개와 요금표를 읽을 수 있습니다. |
+| `scripts/render-universe.mjs` | `content/portal.html`(첫 화면), `content/decko-home.html`(`/decko`)과 앱 목록에서 정적 HTML 다섯 페이지를 만듭니다. 브라우저 JS가 없어도 소개와 요금표를 읽을 수 있습니다. |
 | `public/assets/universe.css` | 덱코 페이지와 제품 소개의 모바일·데스크톱 레이아웃 |
-| `public/assets/portal.css`, `portal.js` | 첫 화면의 색 · 배치와 배너 넘김 |
-| `public/media/` | 실제 실행 및 작업 화면. 또르의 영상은 짧은 자동 재생과 사용자가 열 수 있는 GIF로 제공합니다. |
+| `public/assets/portal.css` | 첫 화면의 제품 바로가기와 제품별 미리 보기 |
+| `public/media/` | `chart-decko.webp`와 `chart-powerpoint.webp`는 `pptx.webp`의 두 슬라이드를 분리한 것으로, 좁은 화면에서는 위아래로 표시합니다. 또르 영상은 재생이 끝나면 원본 작업 화면으로 돌아갑니다. 덱코랜드의 `land/friends.webp`는 `land-together.webp`에서 캡처한 미리 보기입니다. |
 | `public/assets/main.js` | 덱코 PPT 내려받기 링크를 최신 지원 플랫폼 설치 파일에 연결 |
 | `worker.js`, `wrangler.jsonc` | 기존 Worker·캐시·릴리즈 처리와 두 랜딩 도메인 |
 | `brand/org-avatar.png` | GitHub 조직 아이콘 원본. 웹 배포에는 포함되지 않습니다. |
@@ -19,7 +19,7 @@
 
 ```sh
 npm ci
-npm run render   # 앱 목록·텍스트 수정 후 public/의 네 페이지 갱신
+npm run render   # 앱 목록·텍스트 수정 후 public/의 다섯 페이지 갱신
 npm run dev      # http://localhost:8787, Toru /toru, 덱코랜드 /deckoland, 레이 /ray
 npm run check    # 생성 파일 일치, 문법·링크·라우팅 검사, Cloudflare dry-run
 ```

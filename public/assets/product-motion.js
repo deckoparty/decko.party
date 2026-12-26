@@ -8,10 +8,16 @@
 	let automatic = false;
 	surface.classList.add("motion-waiting");
 	button.hidden = false;
-	video.addEventListener("loadeddata", () => {
+	video.addEventListener("playing", () => {
 		surface.classList.remove("motion-waiting");
 		button.hidden = true;
-	}, { once: true });
+	});
+	// 마지막 동영상 프레임 대신 원본 해상도의 작업 화면으로 돌아간다.
+	video.addEventListener("ended", () => {
+		surface.classList.add("motion-waiting");
+		button.hidden = false;
+		if (document.activeElement === video) button.focus({ preventScroll: true });
+	});
 	button.addEventListener("click", () => {
 		video.play().then(() => video.focus()).catch(() => {});
 	});

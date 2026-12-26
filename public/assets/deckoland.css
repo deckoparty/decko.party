@@ -102,7 +102,9 @@ h2 { font-size: clamp(34px, 4vw, 60px); }
 h3 { font-size: clamp(29px, 3vw, 42px); color: #12674b; }
 .story { margin: 70px auto 0; max-width: 1080px; display: flex; align-items: center; gap: 7%; text-align: left; }
 .story p { margin: .8em 0 0; }
+.story div a { display: inline-block; margin-top: 14px; color: inherit; text-underline-offset: 4px; }
 figure { flex: none; width: 54%; margin: 0; border: 10px solid white; border-radius: 26px; box-shadow: 0 6px 0 #ead9b0; transform: rotate(-2deg); }
+figure a { display: block; cursor: zoom-in; }
 figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .room { flex-direction: row-reverse; max-width: 900px; }
 .room img { width: 44%; height: auto; }

@@ -59,7 +59,8 @@ const toruHome = leaf({
   body: `	<div class="product-intro">
 		<img class="product-icon" src="/assets/toru-icon.png" width="68" height="68" alt="">
 		<h1>Toru</h1>
-		<p class="product-subtitle">에이전트 작업실</p>
+		<p class="product-subtitle">프로젝트마다 따로 쓰는 에이전트 작업실</p>
+		<p class="product-copy">오른쪽에서 에이전트와 대화하면서 왼쪽에서 실행 중인 명령과 결과를 확인하세요.</p>
 		<p class="product-status">출시 준비 중</p>
 	</div>
 	<figure class="product-visual" id="tour">
@@ -70,7 +71,7 @@ const toruHome = leaf({
 			</video>
 			<button class="motion-play" type="button" hidden aria-label="작업 화면 재생"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M9 5.9v12.2L19 12z"/></svg></button>
 		</div>
-		<figcaption><span>Toru 작업 화면</span><a href="/media/toru-tour.gif">GIF 보기</a></figcaption>
+		<figcaption><a href="/media/toru-work.webp">작업 화면 원본 보기</a><a href="/media/toru-tour.gif">GIF 보기</a></figcaption>
 	</figure>`,
   help: '',
 });
@@ -91,7 +92,7 @@ const landHome = leaf({
 	<section id="life" aria-labelledby="day">
 		<h2 id="day">오늘은 섬에서 뭘 할까?</h2>
 		<div class="story">
-			<figure>${picture(land, 'loading="lazy"')}</figure>
+			<figure><a href="${esc(land.image)}" aria-label="섬 플레이 화면 크게 보기">${picture(land, 'loading="lazy"')}</a></figure>
 			<div>
 				<h3>밭에 물을 주고, 강가로</h3>
 				<p>집 앞에 씨앗을 심고 물을 줘요. 작물이 자라는 동안 과수원에서 열매를 따거나 강에 낚싯대를 드리워 보세요.</p>
@@ -105,42 +106,41 @@ const landHome = leaf({
 				<p>마음에 드는 곳에 집을 짓고 가구를 들여요. 방에 망원경을 놓으면 섬 위로 흘러가는 구름을 볼 수 있어요.</p>
 			</div>
 		</div>
+		<div class="story">
+			<figure><a href="/media/land-together.webp" aria-label="친구와 만나는 플레이 장면 보기"><img src="/media/land/friends.webp" width="720" height="450" loading="lazy" alt="비 오는 날 집 앞 과수원에 모인 친구들"></a></figure>
+			<div>
+				<h3>친구가 놀러 왔어요</h3>
+				<p>온라인 마을에서 ‘친구 초대’를 열고 링크를 보내세요. 친구가 도착하면 손을 흔들어 인사해요.</p>
+				<a href="/media/land-together.webp">함께 노는 장면 보기 →</a>
+			</div>
+		</div>
 	</section>
 	<section class="invite" aria-labelledby="friends">
 		<div class="cast">${[0,1,2,3].map(i => `<img src="/media/land/neighbor${i}.webp" alt="">`).join("")}</div>
 		<h2 id="friends">우리 마을로 이사 올래?</h2>
-		<p>처음엔 네 이웃이 기다리고 있어요.<br>온라인 마을에서 메뉴의 ‘친구 초대’를 열고 링크를 보내면 친구도 이웃이 돼요.</p>
+		<p>섬에서 이웃 네 명이 기다리고 있어요.</p>
 		${playLand}
 	</section>`,
   help: '\n\t<a href="https://github.com/deckoparty/deckoland-showcase">GitHub</a>',
 });
 
 // The front page is the portal for every service; the Decko download page lives at /decko.
-const external = a => a.link.startsWith("https://github.com/") ? ' rel="noopener"' : "";
-// Banner preview: a video or animated capture where the product has one, otherwise a still.
-const preview = (a, i) => {
-	if (a.video) return `<video src="${esc(a.video)}" poster="${esc(a.shot)}" preload="none" muted loop playsinline></video>`;
-	const img = `<img src="${esc(a.motion ?? a.shot)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`;
-	return a.motion ? `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${esc(a.still)}">${img}</picture>` : img;
-};
-const logo = (a, size, alt = "") => `<img src="${esc(a.logo)}" width="${size}" height="${size}" alt="${esc(alt)}">`;
-const slides = apps.map((a, i) => `			<article class="slide slide-${esc(a.id)}" id="slide-${esc(a.id)}" data-slide>
-				<div class="slide-text">
-					<p class="slide-genre">${esc(a.genre)}</p>
-					<h2>${esc(a.name)}</h2>
-					<p class="slide-headline">${esc(a.headline)}</p>
-					<p class="slide-summary">${esc(a.summary)}</p>
-					<a class="slide-cta" href="${esc(a.link)}"${external(a)}>${esc(a.cta)}</a>
-				</div>
-				<a class="slide-shot" href="${esc(a.link)}" tabindex="-1" aria-hidden="true">${preview(a, i)}</a>
-			</article>`).join("\n");
-const tabs = apps.map(a => `			<button type="button" class="tab tab-${esc(a.id)}" data-tab="slide-${esc(a.id)}" aria-controls="slide-${esc(a.id)}"><b>${esc(a.name)}</b><span>${esc(a.genre)}</span></button>`).join("\n");
-const cards = apps.map(a => `			<a class="app-logo app-${esc(a.id)}" href="${esc(a.link)}" ${external(a)}><span class="app-icon">${logo(a, 96)}</span><span class="app-name">${esc(a.name)}</span></a>`).join("\n");
+const links = apps.map(a => `		<a href="${esc(a.link)}"><img src="${esc(a.logo)}" width="30" height="30" alt="">${esc(a.name)}</a>`).join("\n");
+const products = apps.map((a, i) => `	<article class="product product-${esc(a.id)}">
+		<div>
+			<h2>${esc(a.name)}</h2>
+			<p class="headline">${esc(a.headline)}</p>
+			<p class="summary">${esc(a.summary)}</p>
+			<a class="details" href="${esc(a.link)}">${esc(a.cta)} <span aria-hidden="true">→</span></a>
+		</div>
+		<a class="preview" href="${esc(a.link)}" tabindex="-1" aria-hidden="true">
+			<img src="${esc(a.shot)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+		</a>
+	</article>`).join("\n");
 const portal = readFileSync(new URL("../content/portal.html", import.meta.url), "utf8")
   .replace("<!doctype html>", "<!doctype html>\n<!-- Generated by scripts/render-universe.mjs -->")
-  .replace("@@slides@@", () => slides)
-  .replace("@@tabs@@", () => tabs)
-  .replace("@@cards@@", () => cards);
+  .replace("@@products@@", () => products)
+  .replace("@@links@@", () => links);
 
 if (portal.includes("@@")) throw new Error("포털 템플릿에 채우지 않은 영역이 있습니다.");
 if (home.includes("@@")) throw new Error("덱코 템플릿에 채우지 않은 영역이 있습니다.");

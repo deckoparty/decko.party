@@ -108,6 +108,8 @@ footer { border-top: 1px solid #cddff0; padding-bottom: 42px; }
   label { font-size: 14px; }
   figure a { border-radius: 10px; }
   figure img { height: 77vw; object-fit: cover; }
-  figure:last-of-type img { object-position: left; }
+  /* 검색 결과는 창 위쪽 가운데, 탐색기 목록은 왼쪽에 있다. */
+  #find:checked ~ figure img { transform: scale(1.16); transform-origin: 50% 20%; }
+  figure:last-of-type img { object-position: left; transform: scale(1.45); transform-origin: left top; }
   figcaption { margin: 24px 10px 0; font-size: 15px; }
 }

@@ -48,7 +48,7 @@
 <main id="main">
 	<section class="hero">
 		<h1 class="hero-title">Decko</h1>
-		<p class="hero-lead">발표 자료를 만드는 앱</p>
+		<p class="hero-lead">주제를 적으면 발표 자료를 만들어요</p>
 		<div class="cta">
 			<a class="btn btn-big" href="https://github.com/deckoparty/decko/releases/latest" data-download="home">내려받기</a>
 			<p class="cta-meta"><span data-release>무료 · Windows · Apple Silicon Mac</span></p>
@@ -58,7 +58,9 @@
 			<div class="perch">
 				<div class="gecko gecko-hero" data-gecko="hero" role="img" aria-label="Decko의 도마뱀 마스코트 덱코. 마우스를 따라 쳐다봐요"></div>
 			</div>
-			<img class="shot" src="media/app.webp" width="2078" height="1298" alt="Decko 편집 화면. 왼쪽에 슬라이드 목록, 가운데에 차트 슬라이드, 오른쪽에 에이전트와 나눈 대화가 있어요">
+			<a class="zoom" href="/media/app.webp">
+				<img class="shot" fetchpriority="high" src="/media/app.webp" width="2078" height="1298" alt="Decko 편집 화면. 왼쪽에 슬라이드 목록, 가운데에 차트 슬라이드, 오른쪽에 에이전트와 나눈 대화가 있어요">
+			</a>
 		</div>
 	</section>
 
@@ -66,7 +68,7 @@
 		<article class="feature">
 			<div class="feature-text">
 				<h2>짚어서 수정</h2>
-				<p>슬라이드에 표시하고 고칠 내용을 적어요.</p>
+				<p>고치고 싶은 그림을 짚고 어떻게 바꿀지 적어 주세요.</p>
 			</div>
 			<picture>
 				<source media="(prefers-reduced-motion: reduce)" srcset="/media/universe-pin-still.webp">
@@ -75,10 +77,17 @@
 		</article>
 		<article class="feature">
 			<div class="feature-text">
-				<h2>PowerPoint 호환</h2>
-				<p>내보낸 PPTX의 글상자와 도형도 편집할 수 있어요.</p>
+				<h2>PowerPoint에서 이어서 편집</h2>
+				<p>PPTX로 내보낸 뒤에도 글자와 도형을 하나씩 고칠 수 있어요. 예시처럼 숫자만 골라 바꿔 보세요.</p>
 			</div>
-			<img class="shot shot-bare" src="/media/pptx.webp" width="2356" height="764" loading="lazy" alt="덱코에서 만든 차트 슬라이드를 PowerPoint에서 여는 화면">
+			<div class="comparison">
+				<a class="zoom" href="/media/chart-decko.webp">Decko
+					<img src="/media/chart-decko.webp" width="1146" height="644" loading="lazy" alt="기온 차이를 나타낸 차트 슬라이드">
+				</a>
+				<a class="zoom" href="/media/chart-powerpoint.webp">PowerPoint
+					<img src="/media/chart-powerpoint.webp" width="1146" height="644" loading="lazy" alt="같은 슬라이드에서 2.4°C 글상자를 선택한 모습">
+				</a>
+			</div>
 		</article>
 	</section>
 

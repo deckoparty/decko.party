@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>decko.party</title>
 <meta name="description" content="발표 자료 앱 덱코, 에이전트 작업실 Toru, 섬 생활 게임 덱코랜드, 파일 탐색기 레이(ray). decko.party가 만드는 서비스를 한곳에서 만나요.">
-<meta name="theme-color" content="#f5f6fb">
+<meta name="theme-color" content="#fcfbf8">
 <link rel="canonical" href="https://decko.party/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
@@ -25,7 +25,6 @@
 <!-- 예전 홈 주소의 칸(#pricing 등)으로 온 링크는 덱코 페이지로 옮긴다 -->
 <script>if (/^#(features|pricing|faq)$/.test(location.hash)) location.replace("/decko" + location.hash);</script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":["/decko"]},"eagerness":"moderate"}]}</script>
-<script src="assets/portal.js" defer></script>
 </head>
 <body class="portal">
 
@@ -34,25 +33,14 @@
 	<a class="brand" href="/" aria-label="decko.party 처음으로">
 		<span class="brand-name">decko.party</span>
 	</a>
+	<nav class="products" id="apps" aria-label="제품 바로가기">
+@@links@@
+	</nav>
 </header>
 
 <main id="main">
 	<h1 class="sr-only">decko.party의 서비스</h1>
-	<section class="showcase" aria-label="대표 화면">
-		<div class="slides">
-@@slides@@
-		</div>
-		<div class="tabs" role="group" aria-label="서비스 고르기" hidden>
-@@tabs@@
-		</div>
-	</section>
-
-	<section class="all" id="apps" aria-labelledby="all-title">
-		<h2 id="all-title">전체 서비스</h2>
-		<div class="logos">
-@@cards@@
-		</div>
-	</section>
+@@products@@
 </main>
 
 <footer class="foot">

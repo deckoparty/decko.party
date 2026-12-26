@@ -20,7 +20,10 @@
 .decko-home .hero-lead { margin-top: 16px; }
 .decko-home .cta { margin-top: 26px; }
 .decko-home .stage { margin-top: clamp(70px, 8.7vw, 117px); }
-.decko-home .stage .shot { margin-inline: auto; }
+.decko-home .zoom { display: block; cursor: zoom-in; }
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 20px; }
+.comparison a { text-decoration: none; font-size: 15px; font-weight: 650; }
+.comparison img { margin-top: 10px; width: 100%; }
 .decko-home .features { gap: clamp(40px, 6vw, 86px); padding-top: 42px; }
 .decko-home .feature picture { min-width: 0; }
 .decko-home .pricing { padding-top: clamp(60px, 9vw, 107px); }
@@ -53,13 +56,14 @@
 .product-header-link,.product-footer a { color: var(--soft-text); }
 .product-header a:hover,.product-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .product-main { flex: 1; }
-.product-intro { text-align: center; padding: clamp(30px,5vw,65px) 0 clamp(23px,4vw,46px); }
+.product-intro { text-align: center; padding: clamp(20px,3vw,42px) 0 clamp(23px,4vw,46px); }
 .product-icon { display: block; margin: 0 auto 9px; }
 .product-intro h1 {
-	font-size: clamp(60px,8.7vw,110px); font-weight: 800; line-height: 1; letter-spacing: -.075em;
+	font-size: clamp(54px,6vw,82px); font-weight: 800; line-height: 1; letter-spacing: -.075em;
 	margin: 0 0 11px;
 }
 .product-subtitle { margin: 0; font-size: clamp(18px,2.7vw,27px); font-weight: 660; letter-spacing: -.032em; }
+.product-copy { color: var(--soft-text); margin: 12px auto 0; max-width: 36em; text-wrap: balance; }
 .product-status { margin: 9px 0 0; font-size: 13px; color: var(--soft-text); }
 .product-visual { margin: 0; min-width: 0; scroll-margin-top: 10px; }
 .product-visual img,.product-visual video {
