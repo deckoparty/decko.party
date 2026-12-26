@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>decko.party</title>
 <meta name="description" content="발표 자료 앱 덱코, 에이전트 작업실 Toru, 섬 생활 게임 덱코랜드, 파일 탐색기 레이(ray). decko.party가 만드는 서비스를 한곳에서 만나요.">
-<meta name="theme-color" content="#f5f6fb">
+<meta name="theme-color" content="#fcfbf8">
 <link rel="canonical" href="https://decko.party/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
@@ -26,7 +26,6 @@
 <!-- 예전 홈 주소의 칸(#pricing 등)으로 온 링크는 덱코 페이지로 옮긴다 -->
 <script>if (/^#(features|pricing|faq)$/.test(location.hash)) location.replace("/decko" + location.hash);</script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":["/decko"]},"eagerness":"moderate"}]}</script>
-<script src="assets/portal.js" defer></script>
 </head>
 <body class="portal">
 
@@ -35,70 +34,60 @@
 	<a class="brand" href="/" aria-label="decko.party 처음으로">
 		<span class="brand-name">decko.party</span>
 	</a>
+	<nav class="products" id="apps" aria-label="제품 바로가기">
+		<a href="/decko"><img src="/assets/logo-decko.png" width="30" height="30" alt="">Decko</a>
+		<a href="https://toru.decko.party/"><img src="/assets/logo-toru.png" width="30" height="30" alt="">Toru</a>
+		<a href="/deckoland"><img src="/assets/logo-land.png" width="30" height="30" alt="">덱코랜드</a>
+		<a href="/ray"><img src="/assets/logo-ray.png" width="30" height="30" alt="">ray</a>
+	</nav>
 </header>
 
 <main id="main">
 	<h1 class="sr-only">decko.party의 서비스</h1>
-	<section class="showcase" aria-label="대표 화면">
-		<div class="slides">
-			<article class="slide slide-decko" id="slide-decko" data-slide>
-				<div class="slide-text">
-					<p class="slide-genre">PPT</p>
-					<h2>Decko</h2>
-					<p class="slide-headline">말로 짓고, 짚어서 고치는 발표 자료</p>
-					<p class="slide-summary">주제를 적으면 에이전트가 덱을 만들고, PowerPoint에서 바로 고칠 수 있는 PPTX로 내보내요.</p>
-					<a class="slide-cta" href="/decko">덱코 내려받기</a>
-				</div>
-				<a class="slide-shot" href="/decko" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/universe-pin-still.webp"><img src="/media/pin.webp" alt="" fetchpriority="high" decoding="async"></picture></a>
-			</article>
-			<article class="slide slide-toru" id="slide-toru" data-slide>
-				<div class="slide-text">
-					<p class="slide-genre">에이전트</p>
-					<h2>Toru</h2>
-					<p class="slide-headline">대화에서 맡기고, 작업 화면에서 지켜봐요</p>
-					<p class="slide-summary">여러 프로젝트를 에이전트에게 맡기는 데스크톱 앱이에요.</p>
-					<a class="slide-cta" href="https://toru.decko.party/">Toru 살펴보기</a>
-				</div>
-				<a class="slide-shot" href="https://toru.decko.party/" tabindex="-1" aria-hidden="true"><video src="/media/toru-tour.mp4" poster="/media/toru-work.webp" preload="none" muted loop playsinline></video></a>
-			</article>
-			<article class="slide slide-land" id="slide-land" data-slide>
-				<div class="slide-text">
-					<p class="slide-genre">게임</p>
-					<h2>덱코랜드</h2>
-					<p class="slide-headline">친구와 한 마을에 사는 생활 게임</p>
-					<p class="slide-summary">낮엔 섬을 돌보고, 해가 기울면 모험을 떠나요.</p>
-					<a class="slide-cta" href="/deckoland">덱코랜드 알아보기</a>
-				</div>
-				<a class="slide-shot" href="/deckoland" tabindex="-1" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/land-together-still.webp"><img src="/media/land-together.webp" alt="" loading="lazy" decoding="async"></picture></a>
-			</article>
-			<article class="slide slide-ray" id="slide-ray" data-slide>
-				<div class="slide-text">
-					<p class="slide-genre">도구</p>
-					<h2>ray</h2>
-					<p class="slide-headline">기억나는 말로 찾는 파일 탐색기</p>
-					<p class="slide-summary">레이에게 “최근 7일 수정한 문서”라고 물어보세요. 찾은 파일을 바로 열거나 그 폴더로 갈 수 있어요.</p>
-					<a class="slide-cta" href="/ray">ray 둘러보기</a>
-				</div>
-				<a class="slide-shot" href="/ray" tabindex="-1" aria-hidden="true"><img src="/media/ray-home.webp" alt="" loading="lazy" decoding="async"></a>
-			</article>
+	<article class="product product-decko">
+		<div>
+			<h2>Decko</h2>
+			<p class="headline">슬라이드에서 고칠 곳을 짚어 주세요</p>
+			<p class="summary">주제를 적으면 덱코가 발표 자료 초안을 만들어요. 그림과 차트를 고친 뒤 PPTX로 내보내 PowerPoint에서 이어서 편집하세요.</p>
+			<a class="details" href="/decko">Decko 살펴보기 <span aria-hidden="true">→</span></a>
 		</div>
-		<div class="tabs" role="group" aria-label="서비스 고르기" hidden>
-			<button type="button" class="tab tab-decko" data-tab="slide-decko" aria-controls="slide-decko"><b>Decko</b><span>PPT</span></button>
-			<button type="button" class="tab tab-toru" data-tab="slide-toru" aria-controls="slide-toru"><b>Toru</b><span>에이전트</span></button>
-			<button type="button" class="tab tab-land" data-tab="slide-land" aria-controls="slide-land"><b>덱코랜드</b><span>게임</span></button>
-			<button type="button" class="tab tab-ray" data-tab="slide-ray" aria-controls="slide-ray"><b>ray</b><span>도구</span></button>
+		<a class="preview" href="/decko" tabindex="-1" aria-hidden="true">
+			<img src="/media/app.webp" alt="" fetchpriority="high" decoding="async">
+		</a>
+	</article>
+	<article class="product product-toru">
+		<div>
+			<h2>Toru</h2>
+			<p class="headline">프로젝트별 에이전트 작업실</p>
+			<p class="summary">에이전트와 나눈 대화 옆에서 실행한 명령과 결과를 확인하세요. 데스크톱 앱으로 출시할 예정이에요.</p>
+			<a class="details" href="https://toru.decko.party/">Toru 살펴보기 <span aria-hidden="true">→</span></a>
 		</div>
-	</section>
-
-	<section class="all" id="apps" aria-labelledby="all-title">
-		<h2 id="all-title">전체 서비스</h2>
-		<div class="logos">
-			<a class="app-logo app-decko" href="/decko" ><span class="app-icon"><img src="/assets/logo-decko.png" width="96" height="96" alt=""></span><span class="app-name">Decko</span></a>
-			<a class="app-logo app-toru" href="https://toru.decko.party/" ><span class="app-icon"><img src="/assets/logo-toru.png" width="96" height="96" alt=""></span><span class="app-name">Toru</span></a>
-			<a class="app-logo app-land" href="/deckoland" ><span class="app-icon"><img src="/assets/logo-land.png" width="96" height="96" alt=""></span><span class="app-name">덱코랜드</span></a>
-			<a class="app-logo app-ray" href="/ray" ><span class="app-icon"><img src="/assets/logo-ray.png" width="96" height="96" alt=""></span><span class="app-name">ray</span></a>
+		<a class="preview" href="https://toru.decko.party/" tabindex="-1" aria-hidden="true">
+			<img src="/media/toru-work.webp" alt="" loading="lazy" decoding="async">
+		</a>
+	</article>
+	<article class="product product-land">
+		<div>
+			<h2>덱코랜드</h2>
+			<p class="headline">친구와 한 마을에 사는 생활 게임</p>
+			<p class="summary">집 앞에 심은 작물이 자라는 동안 강에서 낚시를 해요. 초대 링크를 보내면 친구도 이웃이 돼요.</p>
+			<a class="details" href="/deckoland">덱코랜드 알아보기 <span aria-hidden="true">→</span></a>
 		</div>
-	</section>
+		<a class="preview" href="/deckoland" tabindex="-1" aria-hidden="true">
+			<img src="/media/land/river-village.webp" alt="" loading="lazy" decoding="async">
+		</a>
+	</article>
+	<article class="product product-ray">
+		<div>
+			<h2>ray</h2>
+			<p class="headline">기억나는 말로 찾는 파일 탐색기</p>
+			<p class="summary">Windows에서 “최근 7일 수정한 문서”를 찾아보세요. 검색 결과에서 파일이나 폴더를 바로 열 수 있어요.</p>
+			<a class="details" href="/ray">ray 둘러보기 <span aria-hidden="true">→</span></a>
+		</div>
+		<a class="preview" href="/ray" tabindex="-1" aria-hidden="true">
+			<img src="/media/ray-results.webp" alt="" loading="lazy" decoding="async">
+		</a>
+	</article>
 </main>
 
 <footer class="foot">
