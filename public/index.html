@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/portal.css">
+<script defer src="/assets/portal.js"></script>
 <!-- 예전 홈 주소의 칸(#pricing 등)으로 온 링크는 덱코 페이지로 옮긴다 -->
 <script>if (/^#(features|pricing|faq)$/.test(location.hash)) location.replace("/decko" + location.hash);</script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":["/decko"]},"eagerness":"moderate"}]}</script>
@@ -34,60 +35,89 @@
 	<a class="brand" href="/" aria-label="decko.party 처음으로">
 		<span class="brand-name">decko.party</span>
 	</a>
-	<nav class="products" id="apps" aria-label="제품 바로가기">
-		<a href="/decko"><img src="/assets/logo-decko.png" width="30" height="30" alt="">Decko</a>
-		<a href="https://toru.decko.party/"><img src="/assets/logo-toru.png" width="30" height="30" alt="">Toru</a>
-		<a href="/deckoland"><img src="/assets/logo-land.png" width="30" height="30" alt="">덱코랜드</a>
-		<a href="/ray"><img src="/assets/logo-ray.png" width="30" height="30" alt="">ray</a>
-	</nav>
+	<div class="controls" hidden>
+		<button type="button" class="prev" aria-label="이전 제품"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+		<button type="button" class="play" aria-label="자동 재생 일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button>
+		<button type="button" class="next" aria-label="다음 제품"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+	</div>
 </header>
 
 <main id="main">
 	<h1 class="sr-only">decko.party의 서비스</h1>
-	<article class="product product-decko">
+	<section class="showcase" id="apps" aria-label="제품 둘러보기">
+		<div class="slides">
+	<article class="product product-decko" id="show-decko">
 		<div>
 			<h2>Decko</h2>
+			<p class="platform">Mac (Apple Silicon) · Windows x64</p>
 			<p class="headline">슬라이드에서 고칠 곳을 짚어 주세요</p>
-			<p class="summary">주제를 적으면 덱코가 발표 자료 초안을 만들어요. 그림과 차트를 고친 뒤 PPTX로 내보내 PowerPoint에서 이어서 편집하세요.</p>
+			<p class="summary">그림에 동그라미를 치고 “나무를 숲으로 바꿔 줘”라고 적어 보세요. 완성한 자료는 PowerPoint에서도 편집할 수 있어요.</p>
 			<a class="details" href="/decko">Decko 살펴보기 <span aria-hidden="true">→</span></a>
 		</div>
 		<a class="preview" href="/decko" tabindex="-1" aria-hidden="true">
-			<img src="/media/app.webp" alt="" fetchpriority="high" decoding="async">
+			<img src="/media/universe-pin-still.webp" alt="" fetchpriority="high" decoding="async">
+			<video src="/media/show-decko.mp4" preload="none" muted playsinline></video>
 		</a>
 	</article>
-	<article class="product product-toru">
+	<article class="product product-toru" id="show-toru">
 		<div>
 			<h2>Toru</h2>
+			<p class="platform">데스크톱 앱 · 출시 준비 중</p>
 			<p class="headline">프로젝트별 에이전트 작업실</p>
-			<p class="summary">에이전트와 나눈 대화 옆에서 실행한 명령과 결과를 확인하세요. 데스크톱 앱으로 출시할 예정이에요.</p>
+			<p class="summary">에이전트가 어떤 명령을 실행했는지, 결과는 어땠는지 대화 옆에서 바로 확인하세요.</p>
 			<a class="details" href="https://toru.decko.party/">Toru 살펴보기 <span aria-hidden="true">→</span></a>
 		</div>
 		<a class="preview" href="https://toru.decko.party/" tabindex="-1" aria-hidden="true">
 			<img src="/media/toru-work.webp" alt="" loading="lazy" decoding="async">
+			<video src="/media/toru-tour.mp4" preload="none" muted playsinline></video>
 		</a>
 	</article>
-	<article class="product product-land">
+	<article class="product product-land" id="show-land">
 		<div>
 			<h2>덱코랜드</h2>
+			<p class="platform">웹</p>
 			<p class="headline">친구와 한 마을에 사는 생활 게임</p>
-			<p class="summary">집 앞에 심은 작물이 자라는 동안 강에서 낚시를 해요. 초대 링크를 보내면 친구도 이웃이 돼요.</p>
+			<p class="summary">집 앞 과수원에서 사과를 따고 강가에서 낚시를 해요. 초대 링크를 보내면 친구도 이웃이 돼요.</p>
 			<a class="details" href="/deckoland">덱코랜드 알아보기 <span aria-hidden="true">→</span></a>
 		</div>
 		<a class="preview" href="/deckoland" tabindex="-1" aria-hidden="true">
-			<img src="/media/land/river-village.webp" alt="" loading="lazy" decoding="async">
+			<img src="/media/show-land.webp" alt="" loading="lazy" decoding="async">
+			<video src="/media/show-land.mp4" preload="none" muted playsinline></video>
 		</a>
 	</article>
-	<article class="product product-ray">
+	<article class="product product-ray" id="show-ray">
 		<div>
 			<h2>ray</h2>
+			<p class="platform">Windows x64</p>
 			<p class="headline">기억나는 말로 찾는 파일 탐색기</p>
-			<p class="summary">Windows에서 “최근 7일 수정한 문서”를 찾아보세요. 검색 결과에서 파일이나 폴더를 바로 열 수 있어요.</p>
+			<p class="summary">“최근 7일 수정한 문서”처럼 기억나는 단서로 검색해 보세요. 검색 결과에서 파일이나 폴더를 바로 열 수 있어요.</p>
 			<a class="details" href="/ray">ray 둘러보기 <span aria-hidden="true">→</span></a>
 		</div>
 		<a class="preview" href="/ray" tabindex="-1" aria-hidden="true">
 			<img src="/media/ray-results.webp" alt="" loading="lazy" decoding="async">
+			<video src="/media/show-ray.mp4" preload="none" muted playsinline></video>
 		</a>
 	</article>
+		</div>
+		<div class="products" role="group" aria-label="제품 선택" hidden>
+			<button type="button" aria-controls="show-decko">
+				<img src="/assets/logo-decko.png" width="46" height="46" alt="">
+				<span>Decko<small>발표 자료</small></span>
+			</button>
+			<button type="button" aria-controls="show-toru">
+				<img src="/assets/logo-toru.png" width="46" height="46" alt="">
+				<span>Toru<small>에이전트 작업실</small></span>
+			</button>
+			<button type="button" aria-controls="show-land">
+				<img src="/assets/logo-land.png" width="46" height="46" alt="">
+				<span>덱코랜드<small>섬 생활 게임</small></span>
+			</button>
+			<button type="button" aria-controls="show-ray">
+				<img src="/assets/logo-ray.png" width="46" height="46" alt="">
+				<span>ray<small>파일 탐색기</small></span>
+			</button>
+		</div>
+	</section>
 </main>
 
 <footer class="foot">

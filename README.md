@@ -9,7 +9,8 @@
 | `content/universe.mjs` | 첫 화면에 나오는 서비스의 이름, 설명, 로고, 미리 보기와 덱코 PPT 월 요금표 |
 | `scripts/render-universe.mjs` | `content/portal.html`(첫 화면), `content/decko-home.html`(`/decko`)과 앱 목록에서 정적 HTML 다섯 페이지를 만듭니다. 브라우저 JS가 없어도 소개와 요금표를 읽을 수 있습니다. |
 | `public/assets/universe.css` | 덱코 페이지와 제품 소개의 모바일·데스크톱 레이아웃 |
-| `public/assets/portal.css` | 첫 화면의 제품 바로가기와 제품별 미리 보기 |
+| `public/assets/portal.css`, `portal.js` | 가로 전시. 제품 선택, 좌우 키·스와이프, 재생·정지. 움직임 줄이기에서는 정지 화면으로 시작하고 JS가 없으면 네 제품을 차례대로 표시합니다. |
+| `public/media/show-*.mp4` | 소리 없는 첫 화면 영상. 덱코는 `pin.webp` 편집본, 덱코랜드는 영어판 플레이 녹화, 레이는 `ray-home.webp` → `ray-results.webp` → `ray-files.webp` 편집본입니다. Toru는 `toru-tour.mp4`를 재사용합니다. |
 | `public/media/` | `chart-decko.webp`와 `chart-powerpoint.webp`는 `pptx.webp`의 두 슬라이드를 분리한 것으로, 좁은 화면에서는 위아래로 표시합니다. 또르 영상은 재생이 끝나면 원본 작업 화면으로 돌아갑니다. 덱코랜드의 `land/friends.webp`는 `land-together.webp`에서 캡처한 미리 보기입니다. |
 | `public/assets/main.js` | 덱코 PPT 내려받기 링크를 최신 지원 플랫폼 설치 파일에 연결 |
 | `worker.js`, `wrangler.jsonc` | 기존 Worker·캐시·릴리즈 처리와 두 랜딩 도메인 |

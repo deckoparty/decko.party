@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/portal.css">
+<script defer src="/assets/portal.js"></script>
 <!-- 예전 홈 주소의 칸(#pricing 등)으로 온 링크는 덱코 페이지로 옮긴다 -->
 <script>if (/^#(features|pricing|faq)$/.test(location.hash)) location.replace("/decko" + location.hash);</script>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":["/decko"]},"eagerness":"moderate"}]}</script>
@@ -33,14 +34,23 @@
 	<a class="brand" href="/" aria-label="decko.party 처음으로">
 		<span class="brand-name">decko.party</span>
 	</a>
-	<nav class="products" id="apps" aria-label="제품 바로가기">
-@@links@@
-	</nav>
+	<div class="controls" hidden>
+		<button type="button" class="prev" aria-label="이전 제품"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+		<button type="button" class="play" aria-label="자동 재생 일시정지"><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button>
+		<button type="button" class="next" aria-label="다음 제품"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+	</div>
 </header>
 
 <main id="main">
 	<h1 class="sr-only">decko.party의 서비스</h1>
+	<section class="showcase" id="apps" aria-label="제품 둘러보기">
+		<div class="slides">
 @@products@@
+		</div>
+		<div class="products" role="group" aria-label="제품 선택" hidden>
+@@links@@
+		</div>
+	</section>
 </main>
 
 <footer class="foot">
