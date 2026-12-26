@@ -125,16 +125,21 @@ const landHome = leaf({
 });
 
 // The front page is the portal for every service; the Decko download page lives at /decko.
-const links = apps.map(a => `		<a href="${esc(a.link)}"><img src="${esc(a.logo)}" width="30" height="30" alt="">${esc(a.name)}</a>`).join("\n");
-const products = apps.map((a, i) => `	<article class="product product-${esc(a.id)}">
+const links = apps.map(a => `			<button type="button" aria-controls="show-${esc(a.id)}">
+				<img src="${esc(a.logo)}" width="46" height="46" alt="">
+				<span>${esc(a.name)}<small>${esc(a.genre)}</small></span>
+			</button>`).join("\n");
+const products = apps.map((a, i) => `	<article class="product product-${esc(a.id)}" id="show-${esc(a.id)}">
 		<div>
 			<h2>${esc(a.name)}</h2>
+			<p class="platform">${esc(a.platforms.join(" · "))}</p>
 			<p class="headline">${esc(a.headline)}</p>
 			<p class="summary">${esc(a.summary)}</p>
 			<a class="details" href="${esc(a.link)}">${esc(a.cta)} <span aria-hidden="true">→</span></a>
 		</div>
 		<a class="preview" href="${esc(a.link)}" tabindex="-1" aria-hidden="true">
 			<img src="${esc(a.shot)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+			<video src="${esc(a.video)}" preload="none" muted playsinline></video>
 		</a>
 	</article>`).join("\n");
 const portal = readFileSync(new URL("../content/portal.html", import.meta.url), "utf8")
