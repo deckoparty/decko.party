@@ -6,6 +6,7 @@ name: site
 on:
   push:
     branches: [main]
+    paths-ignore: [".github/workflows/site.yml", "README.md"]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -23,12 +24,14 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Never send fork PRs to the Mini. Deployment remains a separate hosted job.
+    runs-on: ${{ fromJSON(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '["ubuntu-latest"]' || '["self-hosted","macmini","mini-site-check"]') }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
-        with: { ref: "${{ inputs.sha }}" }
+        with: { ref: "${{ inputs.sha }}", persist-credentials: false }
       - uses: actions/setup-node@v5
-        with: { node-version: 24, cache: npm }
+        with: { node-version: 24, package-manager-cache: false }
       - run: npm ci
       - run: npm run check
 
